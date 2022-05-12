@@ -1,0 +1,828 @@
+## Classes
+
+<dl>
+<dt><a href="#HeaderComp">HeaderComp</a></dt>
+<dd><p>Shows the current date and the current amount of cycles completed.
+Gets completed cycle count from local storage, if it exists. Increments and
+saves cycle count to local storage after every completed session.</p>
+</dd>
+<dt><a href="#TaskItem">TaskItem</a></dt>
+<dd><p>The component that represents an individual task. Houses the task&#39;s
+information and contains event listeners for play, edit,  delete, and
+complete, which it gets from the task list.</p>
+</dd>
+<dt><a href="#TaskList">TaskList</a></dt>
+<dd><p>The component which acts as the manager for tasks. It has the ability to
+create tasks, change ordering of tasks in the list, and houses functionality
+to play, edit, delete, and complete tasks, which the task item references in
+their event listeners. Keeps track of task items and stores/loads their info
+for local storage. Additionally, keeps track of the task item to be played
+and stores it into local storage for the timer.</p>
+</dd>
+</dl>
+
+## Members
+
+<dl>
+<dt><a href="#statsList">statsList</a></dt>
+<dd><p>variable holds the List of Statistic for the last 30 days.</p>
+</dd>
+</dl>
+
+## Functions
+
+<dl>
+<dt><a href="#openModal">openModal()</a></dt>
+<dd><p>Function which sets the modal&#39;s display to be block</p>
+</dd>
+<dt><a href="#openInfoModal">openInfoModal()</a></dt>
+<dd><p>Function which sets the openInfoModal&#39;s display to be block</p>
+</dd>
+<dt><a href="#determineSessionDate">determineSessionDate()</a></dt>
+<dd><p>To determine the current date when the user accessing to the index.html.
+Calculate the difference of days since the last visit. If it is not the same
+work day, create the new object with the current number in counters and add
+to the list. Reset the counters current work day.</p>
+</dd>
+<dt><a href="#closeModal">closeModal()</a></dt>
+<dd><p>Close the Modal with X button or cancel button</p>
+</dd>
+<dt><a href="#eventCloseModal">eventCloseModal(event:)</a></dt>
+<dd><p>Close the modal via event</p>
+</dd>
+<dt><a href="#handleLoad">handleLoad()</a></dt>
+<dd><p>Called on window load, sets the stats list from local storage, finds elements
+in the browser DOM to attach to the element variables, and attaches event
+listeners to them which, based on their usage, will open or close the modal.</p>
+</dd>
+<dt><a href="#handleUnload">handleUnload()</a></dt>
+<dd><p>Closing or leaving page will remove the TaskList object,
+trigger determineSessionDate(), and log the currentDate time</p>
+</dd>
+<dt><a href="#setProgress">setProgress(percent)</a></dt>
+<dd><p>Change the style of current timer circle.</p>
+</dd>
+<dt><a href="#resetProgressRing">resetProgressRing()</a></dt>
+<dd><p>Reset progress ring percentage to 0</p>
+</dd>
+<dt><a href="#displayBreakComplete">displayBreakComplete()</a></dt>
+<dd><p>Display break complete modal, and sound.</p>
+</dd>
+<dt><a href="#continueTask">continueTask()</a></dt>
+<dd><p>Continue on current task, start another pomo.</p>
+</dd>
+<dt><a href="#changeTask">changeTask()</a></dt>
+<dd><p>Change the current task, go back to task page.</p>
+</dd>
+<dt><a href="#displayShortBreak">displayShortBreak()</a></dt>
+<dd><p>display short break page, play sound and change appearance of website.</p>
+</dd>
+<dt><a href="#startShortBreak">startShortBreak()</a></dt>
+<dd><p>start counter for short break.</p>
+</dd>
+<dt><a href="#displayLongBreak">displayLongBreak()</a></dt>
+<dd><p>display long break page, play sound and change appearance of website.</p>
+</dd>
+<dt><a href="#startLongBreak">startLongBreak()</a></dt>
+<dd><p>start counter for long break.</p>
+</dd>
+<dt><a href="#startTimer">startTimer()</a></dt>
+<dd><p>Start the pomodoro timer for current task.</p>
+</dd>
+<dt><a href="#start">start(mins, secs)</a></dt>
+<dd><p>Set a timer that count down for 60 second.</p>
+</dd>
+<dt><a href="#distractionCount">distractionCount()</a></dt>
+<dd><p>Used to increment distraction count.</p>
+</dd>
+<dt><a href="#displayFailModal">displayFailModal()</a></dt>
+<dd><p>Display modal for fail.</p>
+</dd>
+<dt><a href="#failSession">failSession()</a></dt>
+<dd><p>go back to task page because session is failed.</p>
+</dd>
+<dt><a href="#quitFailModal">quitFailModal()</a></dt>
+<dd><p>do not fail current task.</p>
+</dd>
+<dt><a href="#openInfoModal">openInfoModal()</a></dt>
+<dd><p>Change the display of the info-modal modal to open</p>
+</dd>
+<dt><a href="#closeInfoModal">closeInfoModal()</a></dt>
+<dd><p>Change the display of the info-modal modal to close</p>
+</dd>
+<dt><a href="#scrollFunc">scrollFunc()</a></dt>
+<dd><p>For scroll to the top, used in Top button</p>
+</dd>
+<dt><a href="#resetStats">resetStats()</a></dt>
+<dd><p>Function when the &#39;reset&#39; button is clicked.
+ It will set statsList to be empty list, and reset all the counters.</p>
+</dd>
+<dt><a href="#loadHandler">loadHandler()</a></dt>
+<dd><p>Function is called on window load. Calculates and displays statistics.</p>
+</dd>
+<dt><a href="#eventCloseStatsModal">eventCloseStatsModal()</a></dt>
+<dd><p>Close stats modal if click outside</p>
+</dd>
+<dt><a href="#unloadHandler">unloadHandler()</a></dt>
+<dd><p>Closing or leaving the page will add the modified statsList into localStorage</p>
+</dd>
+</dl>
+
+<a name="HeaderComp"></a>
+
+## HeaderComp
+Shows the current date and the current amount of cycles completed.
+Gets completed cycle count from local storage, if it exists. Increments and
+saves cycle count to local storage after every completed session.
+
+**Kind**: global class  
+
+* [HeaderComp](#HeaderComp)
+    * [new HeaderComp()](#new_HeaderComp_new)
+    * _instance_
+        * [.completedCycles](#HeaderComp+completedCycles)
+        * [.isNewCycle](#HeaderComp+isNewCycle)
+        * [.completedCycles](#HeaderComp+completedCycles)
+        * [.isNewCycle](#HeaderComp+isNewCycle)
+        * [.connectedCallback()](#HeaderComp+connectedCallback)
+        * [.renderCounter()](#HeaderComp+renderCounter)
+        * [.renderCompletedCount()](#HeaderComp+renderCompletedCount)
+    * _static_
+        * [.headerStyle()](#HeaderComp.headerStyle) ⇒ <code>string</code>
+        * [.createDate()](#HeaderComp.createDate) ⇒ <code>string</code>
+
+<a name="new_HeaderComp_new"></a>
+
+### new HeaderComp()
+Constructor which attaches a shadow root to this element in open mode
+
+<a name="HeaderComp+completedCycles"></a>
+
+### headerComp.completedCycles
+sets the amount of completed cycles
+
+**Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp+isNewCycle"></a>
+
+### headerComp.isNewCycle
+Set isnewcycle
+
+**Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp+completedCycles"></a>
+
+### headerComp.completedCycles
+Gets the amount of completed cycles.
+
+**Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp+isNewCycle"></a>
+
+### headerComp.isNewCycle
+Gets whether it is newcycle.
+
+**Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp+connectedCallback"></a>
+
+### headerComp.connectedCallback()
+Called when the header is applied to the DOM; Sets up the header.
+
+**Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp+renderCounter"></a>
+
+### headerComp.renderCounter()
+Creates and renders the unfilled dots using the new cycle and completed
+cycles properties.
+
+**Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp+renderCompletedCount"></a>
+
+### headerComp.renderCompletedCount()
+Creates and renders the filled dots using the new cycle and completed
+cycles properties.
+
+**Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp.headerStyle"></a>
+
+### HeaderComp.headerStyle() ⇒ <code>string</code>
+Method for creating styles for this component.
+
+**Kind**: static method of [<code>HeaderComp</code>](#HeaderComp)  
+**Returns**: <code>string</code> - The styles tag with css embedded code.  
+<a name="HeaderComp.createDate"></a>
+
+### HeaderComp.createDate() ⇒ <code>string</code>
+Creates the text for the date element. Uses the JS Date object to generate
+the date.
+
+**Kind**: static method of [<code>HeaderComp</code>](#HeaderComp)  
+**Returns**: <code>string</code> - today's date  
+<a name="TaskItem"></a>
+
+## TaskItem
+The component that represents an individual task. Houses the task's
+information and contains event listeners for play, edit,  delete, and
+complete, which it gets from the task list.
+
+**Kind**: global class  
+
+* [TaskItem](#TaskItem)
+    * [new TaskItem()](#new_TaskItem_new)
+    * _instance_
+        * [.name](#TaskItem+name)
+        * [.current](#TaskItem+current)
+        * [.number](#TaskItem+number)
+        * [.completed](#TaskItem+completed)
+        * [.name](#TaskItem+name)
+        * [.current](#TaskItem+current)
+        * [.number](#TaskItem+number)
+        * [.completed](#TaskItem+completed)
+        * [.checkmark](#TaskItem+checkmark)
+        * [.taskName](#TaskItem+taskName)
+        * [.connectedCallback()](#TaskItem+connectedCallback)
+        * [.setFunctions(playTask, deleteTask, editTask, setCheck)](#TaskItem+setFunctions)
+        * [.disconnectedCallback()](#TaskItem+disconnectedCallback)
+        * [.attributeChangedCallback(name, oldValue, newValue)](#TaskItem+attributeChangedCallback)
+        * [.createProgressBar()](#TaskItem+createProgressBar) ⇒ <code>HTMLDivElement</code>
+        * [.createCheckmark()](#TaskItem+createCheckmark) ⇒ <code>HTMLSpanElement</code>
+        * [.createPlayButton()](#TaskItem+createPlayButton) ⇒
+        * [.createEditButton()](#TaskItem+createEditButton) ⇒ <code>HTMLButtonElement</code>
+    * _static_
+        * [.createProgressText(current, number)](#TaskItem.createProgressText) ⇒ <code>HTMLElement</code>
+        * [.createTask(name)](#TaskItem.createTask) ⇒ <code>HTMLParagraphElement</code>
+        * [.createDrag()](#TaskItem.createDrag) ⇒ <code>HTMLSpanElement</code>
+        * [.createDeleteButton()](#TaskItem.createDeleteButton) ⇒ <code>HTMLButtonElement</code>
+        * [.styleSheets()](#TaskItem.styleSheets) ⇒ <code>string</code>
+
+<a name="new_TaskItem_new"></a>
+
+### new TaskItem()
+Constructor which attaches a shadow root to this element in open mode
+
+<a name="TaskItem+name"></a>
+
+### taskItem.name
+Name of the task item given by the user.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+current"></a>
+
+### taskItem.current
+The current amount of completed pomos on the task.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+number"></a>
+
+### taskItem.number
+The estimated amount of pomos on the task.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+completed"></a>
+
+### taskItem.completed
+Wheter or not the task is completed.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+name"></a>
+
+### taskItem.name
+Name of the task item given by the user.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+current"></a>
+
+### taskItem.current
+The current amount of completed pomos on the task.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+number"></a>
+
+### taskItem.number
+The estimated amount of pomos on the task.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+completed"></a>
+
+### taskItem.completed
+Wheter or not the task is completed.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+checkmark"></a>
+
+### taskItem.checkmark
+the <input> for checkmark from <task-item>
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+taskName"></a>
+
+### taskItem.taskName
+the <p>'s content from <task-item>
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+connectedCallback"></a>
+
+### taskItem.connectedCallback()
+Invoked each time the task-item is appended into a document-connected
+element, usually the task-list; creates all of the items of the task in the
+task's shadow DOM.
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+setFunctions"></a>
+
+### taskItem.setFunctions(playTask, deleteTask, editTask, setCheck)
+Sets all of the functions of this task item associated with systems outside
+of the task object (modals, allTasks array in task list)
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| playTask | <code>function</code> | function associated with showing the "play" modal. |
+| deleteTask | <code>function</code> | function associated with showing the "delete" modal. |
+| editTask | <code>function</code> | function associated with showing the "edit" modal. |
+| setCheck | <code>function</code> | function associated with completeing the task. |
+
+<a name="TaskItem+disconnectedCallback"></a>
+
+### taskItem.disconnectedCallback()
+Invoked when the custom element is disconnected from the document's DOM.
+Removes the events from this task
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+attributeChangedCallback"></a>
+
+### taskItem.attributeChangedCallback(name, oldValue, newValue)
+Change one of the attributes of the task. The following are valid
+attributes: {string}'name', {number}'number', {string}'completed',
+            {number}'current'
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | name of the attribute being changed |
+| oldValue | <code>\*</code> | NOT USED |
+| newValue | <code>string</code> \| <code>number</code> | new value of the attribute |
+
+<a name="TaskItem+createProgressBar"></a>
+
+### taskItem.createProgressBar() ⇒ <code>HTMLDivElement</code>
+Method for creating progress bar for the task-item. The progress bar
+element shows the progress of the current task; changes based on the
+current and number attributes.
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>HTMLDivElement</code> - The progress bar element.  
+<a name="TaskItem+createCheckmark"></a>
+
+### taskItem.createCheckmark() ⇒ <code>HTMLSpanElement</code>
+Method for creating checkbox icon for the task-item. The checkmark element
+shows if the task is completed; user can check/uncheck it, which triggers a
+completion event.
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>HTMLSpanElement</code> - The checkmark element inside the task.  
+<a name="TaskItem+createPlayButton"></a>
+
+### taskItem.createPlayButton() ⇒
+Method for creating the play-button. The play button element handles user
+interaction and triggers a play event on click.
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: the button element with the play-icon  
+<a name="TaskItem+createEditButton"></a>
+
+### taskItem.createEditButton() ⇒ <code>HTMLButtonElement</code>
+Method for creating edit button for the task-item. The edit button element
+handles user interaction and triggers an edit event on click.
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>HTMLButtonElement</code> - The edit button on the task-item  
+<a name="TaskItem.createProgressText"></a>
+
+### TaskItem.createProgressText(current, number) ⇒ <code>HTMLElement</code>
+Static method for creating the progress text. The progress text is an
+element which shows the ratio of current/number of the task.
+
+**Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>HTMLElement</code> - the text element as described as p1 tag  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| current | <code>string</code> | String of the number of current pomos this task                         completed. |
+| number | <code>string</code> | String of the number of estimated pomos this task has. |
+
+<a name="TaskItem.createTask"></a>
+
+### TaskItem.createTask(name) ⇒ <code>HTMLParagraphElement</code>
+Method for creating the task name element. The task name element shows the
+name of the task; changes based on name attribute.
+
+**Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>HTMLParagraphElement</code> - The elemet containing the task's name.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | the name of the task. |
+
+<a name="TaskItem.createDrag"></a>
+
+### TaskItem.createDrag() ⇒ <code>HTMLSpanElement</code>
+Method for creating drag icon for the task-item. The drag icon element acts
+as a visual indicator that the task can be dragged.
+
+**Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>HTMLSpanElement</code> - The drag element of the task  
+<a name="TaskItem.createDeleteButton"></a>
+
+### TaskItem.createDeleteButton() ⇒ <code>HTMLButtonElement</code>
+Method for creating delete button for the task-item. The delete button
+element handles user interaction and triggers a delete event on click.
+
+**Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>HTMLButtonElement</code> - The delete button show on the task-item  
+<a name="TaskItem.styleSheets"></a>
+
+### TaskItem.styleSheets() ⇒ <code>string</code>
+Method for the styles sheets
+
+**Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
+**Returns**: <code>string</code> - The style sheet for the task item's shadow DOM.  
+<a name="TaskList"></a>
+
+## TaskList
+The component which acts as the manager for tasks. It has the ability to
+create tasks, change ordering of tasks in the list, and houses functionality
+to play, edit, delete, and complete tasks, which the task item references in
+their event listeners. Keeps track of task items and stores/loads their info
+for local storage. Additionally, keeps track of the task item to be played
+and stores it into local storage for the timer.
+
+**Kind**: global class  
+
+* [TaskList](#TaskList)
+    * [new TaskList()](#new_TaskList_new)
+    * [.connectedCallback()](#TaskList+connectedCallback)
+    * [.disconnectedCallback()](#TaskList+disconnectedCallback)
+    * [.renderTask(taskInfo)](#TaskList+renderTask)
+    * [.addTask(event)](#TaskList+addTask)
+    * [.deleteTask(event)](#TaskList+deleteTask)
+    * [.editTask(event)](#TaskList+editTask)
+    * [.setCheck(event)](#TaskList+setCheck)
+    * [.playTask(event)](#TaskList+playTask)
+    * [.handleDragStart(event)](#TaskList+handleDragStart)
+    * [.handleDragOver(event)](#TaskList+handleDragOver)
+    * [.establishNodePositions()](#TaskList+establishNodePositions)
+    * [.setNodePos(currentYPos)](#TaskList+setNodePos) ⇒ <code>number</code>
+
+<a name="new_TaskList_new"></a>
+
+### new TaskList()
+Constructor which attaches a shadow root to this element in open mode.
+Additionally, initializes properties of the TaskList and sets up the inner
+HTML (styling)
+
+<a name="TaskList+connectedCallback"></a>
+
+### taskList.connectedCallback()
+Invoked each time the task-list is appeneded into a document-connected
+element; sets up the list and reads localstorage to set up saved
+task-items.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+<a name="TaskList+disconnectedCallback"></a>
+
+### taskList.disconnectedCallback()
+When the task-list is disconnected (basically before the page is exited),
+save the tasks in the task-list to localStorage.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+<a name="TaskList+renderTask"></a>
+
+### taskList.renderTask(taskInfo)
+Set up and render a task-item element and then append it to the task-list.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| taskInfo | <code>Object</code> | Info about the task being created. |
+| taskInfo.id | <code>string</code> | Randomly generated id of the pomo. |
+| taskInfo.name | <code>string</code> | Name of the task. |
+| taskInfo.current | <code>string</code> | Current number of completed pomo tasks. |
+| taskInfo.number | <code>string</code> | Estimated number of pomos for the task. |
+| taskInfo.completed | <code>string</code> | If the pomo completed. |
+
+<a name="TaskList+addTask"></a>
+
+### taskList.addTask(event)
+Function which is triggered by the event of the user submitting a new task
+from add task modal; Creates a new task item, adds it to the list, and
+saves its properties to All tasks array.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>Event</code> | Event which triggered this function. |
+
+<a name="TaskList+deleteTask"></a>
+
+### taskList.deleteTask(event)
+Function which is triggered by a delete button event in a task item;
+displays the delete modal and then creates an event listener on the delete
+modal which, on submission, deletes the task item from the list element and
+all tasks array.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>Event</code> | the event which triggered this function; it's target                      should be the button of the task to be deleted. |
+
+<a name="TaskList+editTask"></a>
+
+### taskList.editTask(event)
+A function which is triggered by an edit button event in a task item;
+displays the event modal and then creates an event listener on the edit
+modal which, on submission, edits an existing task and saves its changes to
+allTasks.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>Event</code> | the event which triggered this function; it's target                      should be the button of the task to be edited. |
+
+<a name="TaskList+setCheck"></a>
+
+### taskList.setCheck(event)
+A function which is triggered by an event in task item; on call, it inverts
+the task item's completed property and changes the property of that task in
+allTasks.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>Event</code> | the event which triggered this function; it's target                      should be the checkmark of the task being set. |
+
+<a name="TaskList+playTask"></a>
+
+### taskList.playTask(event)
+A function which is triggered by a play button event in a task item; on
+call, it opens the play modal and sets the current task
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>Event</code> | the event which triggered this function; it's target                      should be the button of the task to be played. |
+
+<a name="TaskList+handleDragStart"></a>
+
+### taskList.handleDragStart(event)
+When a task is first dragged, this function is called with the given event.
+Will set the current task node being dragged for future reference as well
+as if it was checked.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>Event</code> | The event which triggered the task to be dragged;                      it's targer should be the task-item that is going                      to be dragged. |
+
+<a name="TaskList+handleDragOver"></a>
+
+### taskList.handleDragOver(event)
+While the task is being activly dragged, this function is called;
+Notes the current position and swaps with another task when the client
+moves the task over a certain threshhold.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>Event</code> | Event which triggers the dragging. Used to get the                      client's current y position. |
+
+<a name="TaskList+establishNodePositions"></a>
+
+### taskList.establishNodePositions()
+For measuring the selected node position from the list.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+<a name="TaskList+setNodePos"></a>
+
+### taskList.setNodePos(currentYPos) ⇒ <code>number</code>
+For deciding which position the selected element goes to as measuring which
+is the closest parent and closet children
+this function will call establishNodePositions() for selected node position.
+
+**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
+**Returns**: <code>number</code> - the node position which is associated with the given y
+                  position.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| currentYPos | <code>number</code> | the y-axis value of the current click on window |
+
+<a name="statsList"></a>
+
+## statsList
+variable holds the List of Statistic for the last 30 days.
+
+**Kind**: global variable  
+<a name="openModal"></a>
+
+## openModal()
+Function which sets the modal's display to be block
+
+**Kind**: global function  
+<a name="openInfoModal"></a>
+
+## openInfoModal()
+Function which sets the openInfoModal's display to be block
+
+**Kind**: global function  
+<a name="determineSessionDate"></a>
+
+## determineSessionDate()
+To determine the current date when the user accessing to the index.html.
+Calculate the difference of days since the last visit. If it is not the same
+work day, create the new object with the current number in counters and add
+to the list. Reset the counters current work day.
+
+**Kind**: global function  
+<a name="closeModal"></a>
+
+## closeModal()
+Close the Modal with X button or cancel button
+
+**Kind**: global function  
+<a name="eventCloseModal"></a>
+
+## eventCloseModal(event:)
+Close the modal via event
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event: | <code>event</code> | Javascript events |
+
+<a name="handleLoad"></a>
+
+## handleLoad()
+Called on window load, sets the stats list from local storage, finds elements
+in the browser DOM to attach to the element variables, and attaches event
+listeners to them which, based on their usage, will open or close the modal.
+
+**Kind**: global function  
+<a name="handleUnload"></a>
+
+## handleUnload()
+Closing or leaving page will remove the TaskList object,
+trigger determineSessionDate(), and log the currentDate time
+
+**Kind**: global function  
+<a name="setProgress"></a>
+
+## setProgress(percent)
+Change the style of current timer circle.
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| percent | <code>float</code> | percentage of current progress bar. |
+
+<a name="resetProgressRing"></a>
+
+## resetProgressRing()
+Reset progress ring percentage to 0
+
+**Kind**: global function  
+<a name="displayBreakComplete"></a>
+
+## displayBreakComplete()
+Display break complete modal, and sound.
+
+**Kind**: global function  
+<a name="continueTask"></a>
+
+## continueTask()
+Continue on current task, start another pomo.
+
+**Kind**: global function  
+<a name="changeTask"></a>
+
+## changeTask()
+Change the current task, go back to task page.
+
+**Kind**: global function  
+<a name="displayShortBreak"></a>
+
+## displayShortBreak()
+display short break page, play sound and change appearance of website.
+
+**Kind**: global function  
+<a name="startShortBreak"></a>
+
+## startShortBreak()
+start counter for short break.
+
+**Kind**: global function  
+<a name="displayLongBreak"></a>
+
+## displayLongBreak()
+display long break page, play sound and change appearance of website.
+
+**Kind**: global function  
+<a name="startLongBreak"></a>
+
+## startLongBreak()
+start counter for long break.
+
+**Kind**: global function  
+<a name="startTimer"></a>
+
+## startTimer()
+Start the pomodoro timer for current task.
+
+**Kind**: global function  
+<a name="start"></a>
+
+## start(mins, secs)
+Set a timer that count down for 60 second.
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| mins | <code>integer</code> | minute of timer |
+| secs | <code>integer</code> | second of timer |
+
+<a name="distractionCount"></a>
+
+## distractionCount()
+Used to increment distraction count.
+
+**Kind**: global function  
+<a name="displayFailModal"></a>
+
+## displayFailModal()
+Display modal for fail.
+
+**Kind**: global function  
+<a name="failSession"></a>
+
+## failSession()
+go back to task page because session is failed.
+
+**Kind**: global function  
+<a name="quitFailModal"></a>
+
+## quitFailModal()
+do not fail current task.
+
+**Kind**: global function  
+<a name="openInfoModal"></a>
+
+## openInfoModal()
+Change the display of the info-modal modal to open
+
+**Kind**: global function  
+<a name="closeInfoModal"></a>
+
+## closeInfoModal()
+Change the display of the info-modal modal to close
+
+**Kind**: global function  
+<a name="scrollFunc"></a>
+
+## scrollFunc()
+For scroll to the top, used in Top button
+
+**Kind**: global function  
+<a name="resetStats"></a>
+
+## resetStats()
+Function when the 'reset' button is clicked. It will set statsList to be empty list, and reset all the counters.
+
+**Kind**: global function  
+<a name="loadHandler"></a>
+
+## loadHandler()
+Function is called on window load. Calculates and displays statistics.
+
+**Kind**: global function  
+<a name="eventCloseStatsModal"></a>
+
+## eventCloseStatsModal()
+Close stats modal if click outside
+
+**Kind**: global function  
+<a name="unloadHandler"></a>
+
+## unloadHandler()
+Closing or leaving the page will add the modified statsList into localStorage
+
+**Kind**: global function  
