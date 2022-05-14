@@ -15,32 +15,29 @@ Short Description **TODO**
 Short Description **TODO**  
 ### Jaime Izabal
 ![Jaime Picture]()  
-[Jaime Profile]()  
-Short Description **TODO**  
+[Jaime Profile](https://www.linkedin.com/in/jaime-izabal/)  
 ### James Larsen
 ![James Picture]()  
-[James Profile]()  
-Short Description **TODO**  
+[James Profile](https://www.linkedin.com/in/james-ch-larsen/)  
+I'm an avid fantasy reader. Terry Pratchett is probably my favorite author, although Brandon Sanderson can never be discounted. I dabble in chess, I like the London and the French because the queen's pawn is the best pawn. I have an unhealthy fascination with scam baiting videos and kitboga is my role model.  
 ### Sohum Modha
 ![Sohum Picture]()  
 [Sohum Profile]()  
 Short Description **TODO**  
 ### Zhuoliang Pu
 ![Zhuoliang Picture]()  
-[Zhuoliang Profile]()  
-Short Description **TODO**  
+[Zhuoliang Profile](https://www.youtube.com/watch?v=dQw4w9WgXcQ)  
+輝け！流星の如く！黄金の最強ゲーマー！ハイパームテキエグゼイド！ 
 ### Kaiwen Tsou
 ![Kaiwen Picture]()  
-[Kaiwen Profile]()  
-Short Description **TODO**  
-### Lars Vlahakisa
+I'm Kaiwen. I guess you could say I'm pretty cool. You can usually find me playing DDR or something when I'm not on the hustle
+### Lars Vlahakis
 ![Lars Picture]()  
-[Lars Profile]()  
-Short Description **TODO**  
+Hi, I'm Lars! (they/them) I am a fourth year Computer Engineering major with a minor in Literature/Writing. I like making music, writing, and creating things in both the digital and analog worlds.  
 ### Chad Wall
 ![Chad Picture]()  
-[Chad Profile]()  
-Short Description **TODO**  
+[Chad Profile](https://chad-m-wall.web.app/)  
+My name is Chad Makanaokeakua Wall and I am currently a 4th year computer science major at the University of California: San Diego. I am expected to graduate with a Bachelor of Science Degree in June 2022. My interests in computer science are in web development, computer graphics, and game design. My interests outside of computer science include hiking, 3D modeling, and digital art.
 ### Fenghao Yang
 ![Fenghao Picture]()  
 [Fenghao Profile]()  
