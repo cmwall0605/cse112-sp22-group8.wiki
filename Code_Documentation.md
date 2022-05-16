@@ -59,6 +59,15 @@ listeners to them which, based on their usage, will open or close the modal.</p>
 <dd><p>Closing or leaving page will remove the TaskList object,
 trigger determineSessionDate(), and log the currentDate time</p>
 </dd>
+<dt><a href="#timerPageInit">timerPageInit()</a></dt>
+<dd><p>Initialize the timer page. Render required HTML elements.</p>
+</dd>
+<dt><a href="#timerLengthInit">timerLengthInit()</a></dt>
+<dd><p>Initialize the timer&#39;s length. Initialize them to default value if not previously set.</p>
+</dd>
+<dt><a href="#updateTimerLength">updateTimerLength(lengthType)</a></dt>
+<dd><p>Currently, the HTML element&#39;s ID should be the same as the name for the local storage.</p>
+</dd>
 <dt><a href="#setProgress">setProgress(percent)</a></dt>
 <dd><p>Change the style of current timer circle.</p>
 </dd>
@@ -74,23 +83,27 @@ trigger determineSessionDate(), and log the currentDate time</p>
 <dt><a href="#changeTask">changeTask()</a></dt>
 <dd><p>Change the current task, go back to task page.</p>
 </dd>
-<dt><a href="#displayShortBreak">displayShortBreak()</a></dt>
-<dd><p>display short break page, play sound and change appearance of website.</p>
+<dt><a href="#displayBreak">displayBreak()</a></dt>
+<dd><p>Display break page, play sound and change appearance of website.</p>
 </dd>
-<dt><a href="#startShortBreak">startShortBreak()</a></dt>
-<dd><p>start counter for short break.</p>
-</dd>
-<dt><a href="#displayLongBreak">displayLongBreak()</a></dt>
-<dd><p>display long break page, play sound and change appearance of website.</p>
-</dd>
-<dt><a href="#startLongBreak">startLongBreak()</a></dt>
-<dd><p>start counter for long break.</p>
+<dt><a href="#startBreak">startBreak()</a></dt>
+<dd><p>Start counter for break.</p>
 </dd>
 <dt><a href="#startTimer">startTimer()</a></dt>
 <dd><p>Start the pomodoro timer for current task.</p>
 </dd>
 <dt><a href="#start">start(mins, secs)</a></dt>
 <dd><p>Set a timer that count down for 60 second.</p>
+</dd>
+<dt><a href="#secondsTimer">secondsTimer(startTime, totalSeconds)</a></dt>
+<dd><p>The helper function used for setInterval() to achieve the dynamic timer functionality.</p>
+</dd>
+<dt><a href="#renderTimer">renderTimer(minutes, seconds)</a></dt>
+<dd><p>Dynamically renders the HTML elements of the running timer.</p>
+</dd>
+<dt><a href="#finishedTask">finishedTask()</a></dt>
+<dd><p>The function to be called when a timer runs out, or in another word when the
+task is finished. It should set the related HTML elements properly and stop the timer.</p>
 </dd>
 <dt><a href="#distractionCount">distractionCount()</a></dt>
 <dd><p>Used to increment distraction count.</p>
@@ -683,6 +696,29 @@ Closing or leaving page will remove the TaskList object,
 trigger determineSessionDate(), and log the currentDate time
 
 **Kind**: global function  
+<a name="timerPageInit"></a>
+
+## timerPageInit()
+Initialize the timer page. Render required HTML elements.
+
+**Kind**: global function  
+<a name="timerLengthInit"></a>
+
+## timerLengthInit()
+Initialize the timer's length. Initialize them to default value if not previously set.
+
+**Kind**: global function  
+<a name="updateTimerLength"></a>
+
+## updateTimerLength(lengthType)
+Currently, the HTML element's ID should be the same as the name for the local storage.
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| lengthType | <code>string</code> | the identifier for which timer's length. |
+
 <a name="setProgress"></a>
 
 ## setProgress(percent)
@@ -692,7 +728,7 @@ Change the style of current timer circle.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| percent | <code>float</code> | percentage of current progress bar. |
+| percent | <code>number</code> | percentage of current progress bar. |
 
 <a name="resetProgressRing"></a>
 
@@ -718,28 +754,16 @@ Continue on current task, start another pomo.
 Change the current task, go back to task page.
 
 **Kind**: global function  
-<a name="displayShortBreak"></a>
+<a name="displayBreak"></a>
 
-## displayShortBreak()
-display short break page, play sound and change appearance of website.
-
-**Kind**: global function  
-<a name="startShortBreak"></a>
-
-## startShortBreak()
-start counter for short break.
+## displayBreak()
+Display break page, play sound and change appearance of website.
 
 **Kind**: global function  
-<a name="displayLongBreak"></a>
+<a name="startBreak"></a>
 
-## displayLongBreak()
-display long break page, play sound and change appearance of website.
-
-**Kind**: global function  
-<a name="startLongBreak"></a>
-
-## startLongBreak()
-start counter for long break.
+## startBreak()
+Start counter for break.
 
 **Kind**: global function  
 <a name="startTimer"></a>
@@ -760,6 +784,37 @@ Set a timer that count down for 60 second.
 | mins | <code>integer</code> | minute of timer |
 | secs | <code>integer</code> | second of timer |
 
+<a name="secondsTimer"></a>
+
+## secondsTimer(startTime, totalSeconds)
+The helper function used for setInterval() to achieve the dynamic timer functionality.
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| startTime | <code>number</code> | the start time for the timer |
+| totalSeconds | <code>number</code> | the totally needed seconds for the timer to run |
+
+<a name="renderTimer"></a>
+
+## renderTimer(minutes, seconds)
+Dynamically renders the HTML elements of the running timer.
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| minutes | <code>number</code> | minutes of the timer |
+| seconds | <code>number</code> | seconds of the timer |
+
+<a name="finishedTask"></a>
+
+## finishedTask()
+The function to be called when a timer runs out, or in another word when the
+task is finished. It should set the related HTML elements properly and stop the timer.
+
+**Kind**: global function  
 <a name="distractionCount"></a>
 
 ## distractionCount()
