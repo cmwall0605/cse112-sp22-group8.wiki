@@ -123,9 +123,6 @@ task is finished. It should set the related HTML elements properly and stop the 
 <dt><a href="#closeInfoModal">closeInfoModal()</a></dt>
 <dd><p>Change the display of the info-modal modal to close</p>
 </dd>
-<dt><a href="#scrollFunc">scrollFunc()</a></dt>
-<dd><p>For scroll to the top, used in Top button</p>
-</dd>
 <dt><a href="#resetStats">resetStats()</a></dt>
 <dd><p>Function when the &#39;reset&#39; button is clicked.
  It will set statsList to be empty list, and reset all the counters.</p>
@@ -849,12 +846,6 @@ Change the display of the info-modal modal to open
 
 ## closeInfoModal()
 Change the display of the info-modal modal to close
-
-**Kind**: global function  
-<a name="scrollFunc"></a>
-
-## scrollFunc()
-For scroll to the top, used in Top button
 
 **Kind**: global function  
 <a name="resetStats"></a>
