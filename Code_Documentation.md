@@ -248,19 +248,17 @@ complete, which it gets from the task list.
         * [.checkmark](#TaskItem+checkmark)
         * [.taskName](#TaskItem+taskName)
         * [.connectedCallback()](#TaskItem+connectedCallback)
+        * [.constructShadowDOM()](#TaskItem+constructShadowDOM)
         * [.setFunctions(playTask, deleteTask, editTask, setCheck)](#TaskItem+setFunctions)
-        * [.disconnectedCallback()](#TaskItem+disconnectedCallback)
         * [.attributeChangedCallback(name, oldValue, newValue)](#TaskItem+attributeChangedCallback)
         * [.createProgressBar()](#TaskItem+createProgressBar) ⇒ <code>HTMLDivElement</code>
         * [.createCheckmark()](#TaskItem+createCheckmark) ⇒ <code>HTMLSpanElement</code>
         * [.createPlayButton()](#TaskItem+createPlayButton) ⇒
         * [.createEditButton()](#TaskItem+createEditButton) ⇒ <code>HTMLButtonElement</code>
     * _static_
-        * [.createProgressText(current, number)](#TaskItem.createProgressText) ⇒ <code>HTMLElement</code>
-        * [.createTask(name)](#TaskItem.createTask) ⇒ <code>HTMLParagraphElement</code>
+        * [.createTitle(name)](#TaskItem.createTitle) ⇒ <code>HTMLParagraphElement</code>
         * [.createDrag()](#TaskItem.createDrag) ⇒ <code>HTMLSpanElement</code>
         * [.createDeleteButton()](#TaskItem.createDeleteButton) ⇒ <code>HTMLButtonElement</code>
-        * [.styleSheets()](#TaskItem.styleSheets) ⇒ <code>string</code>
 
 <a name="new_TaskItem_new"></a>
 
@@ -335,6 +333,13 @@ element, usually the task-list; creates all of the items of the task in the
 task's shadow DOM.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+constructShadowDOM"></a>
+
+### taskItem.constructShadowDOM()
+Constructs the shadow DOM of the task item. Should only be called once
+during the initial connected callback.
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+setFunctions"></a>
 
 ### taskItem.setFunctions(playTask, deleteTask, editTask, setCheck)
@@ -350,13 +355,6 @@ of the task object (modals, allTasks array in task list)
 | editTask | <code>function</code> | function associated with showing the "edit" modal. |
 | setCheck | <code>function</code> | function associated with completeing the task. |
 
-<a name="TaskItem+disconnectedCallback"></a>
-
-### taskItem.disconnectedCallback()
-Invoked when the custom element is disconnected from the document's DOM.
-Removes the events from this task
-
-**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+attributeChangedCallback"></a>
 
 ### taskItem.attributeChangedCallback(name, oldValue, newValue)
@@ -369,7 +367,7 @@ attributes: {string}'name', {number}'number', {string}'completed',
 | Param | Type | Description |
 | --- | --- | --- |
 | name | <code>string</code> | name of the attribute being changed |
-| oldValue | <code>\*</code> | NOT USED |
+| oldValue | <code>\*</code> | Value is not used, only exists to fit function template |
 | newValue | <code>string</code> \| <code>number</code> | new value of the attribute |
 
 <a name="TaskItem+createProgressBar"></a>
@@ -406,23 +404,9 @@ handles user interaction and triggers an edit event on click.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
 **Returns**: <code>HTMLButtonElement</code> - The edit button on the task-item  
-<a name="TaskItem.createProgressText"></a>
+<a name="TaskItem.createTitle"></a>
 
-### TaskItem.createProgressText(current, number) ⇒ <code>HTMLElement</code>
-Static method for creating the progress text. The progress text is an
-element which shows the ratio of current/number of the task.
-
-**Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
-**Returns**: <code>HTMLElement</code> - the text element as described as p1 tag  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| current | <code>string</code> | String of the number of current pomos this task                         completed. |
-| number | <code>string</code> | String of the number of estimated pomos this task has. |
-
-<a name="TaskItem.createTask"></a>
-
-### TaskItem.createTask(name) ⇒ <code>HTMLParagraphElement</code>
+### TaskItem.createTitle(name) ⇒ <code>HTMLParagraphElement</code>
 Method for creating the task name element. The task name element shows the
 name of the task; changes based on name attribute.
 
@@ -449,13 +433,6 @@ element handles user interaction and triggers a delete event on click.
 
 **Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
 **Returns**: <code>HTMLButtonElement</code> - The delete button show on the task-item  
-<a name="TaskItem.styleSheets"></a>
-
-### TaskItem.styleSheets() ⇒ <code>string</code>
-Method for the styles sheets
-
-**Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
-**Returns**: <code>string</code> - The style sheet for the task item's shadow DOM.  
 <a name="TaskList"></a>
 
 ## TaskList
@@ -471,7 +448,6 @@ and stores it into local storage for the timer.
 * [TaskList](#TaskList)
     * [new TaskList()](#new_TaskList_new)
     * [.connectedCallback()](#TaskList+connectedCallback)
-    * [.disconnectedCallback()](#TaskList+disconnectedCallback)
     * [.renderTask(taskInfo)](#TaskList+renderTask)
     * [.addTask(event)](#TaskList+addTask)
     * [.deleteTask(event)](#TaskList+deleteTask)
@@ -496,13 +472,6 @@ HTML (styling)
 Invoked each time the task-list is appeneded into a document-connected
 element; sets up the list and reads localstorage to set up saved
 task-items.
-
-**Kind**: instance method of [<code>TaskList</code>](#TaskList)  
-<a name="TaskList+disconnectedCallback"></a>
-
-### taskList.disconnectedCallback()
-When the task-list is disconnected (basically before the page is exited),
-save the tasks in the task-list to localStorage.
 
 **Kind**: instance method of [<code>TaskList</code>](#TaskList)  
 <a name="TaskList+renderTask"></a>
