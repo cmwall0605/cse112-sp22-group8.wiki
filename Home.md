@@ -8,14 +8,8 @@
 ### Transparency
 ## Meet the Team!
 ### Dzhangir Bayandarov
-![Dzhangir Picture]()  
-[Dzhangir Profile]()  
-Short Description **TODO**  
 
-### Calvin Chen
-![Calvin Picture]()  
-[Calvin Profile]()  
-Short Description **TODO**  
+### Calvin Chen 
 
 ### Jaime Izabal
 
@@ -31,9 +25,6 @@ Short Description **TODO**
 I'm an avid fantasy reader. Terry Pratchett is probably my favorite author, although Brandon Sanderson can never be discounted. I dabble in chess, I like the London and the French because the queen's pawn is the best pawn. I have an unhealthy fascination with scam baiting videos and kitboga is my role model.  
 
 ### Sohum Modha
-![Sohum Picture]()  
-[Sohum Profile]()  
-Short Description **TODO**
   
 ### Zhuoliang Pu
 
@@ -62,6 +53,3 @@ Hi, I'm Lars! (they/them) I am a fourth year Computer Engineering major with a m
 My name is Chad Makanaokeakua Wall and I am currently a 4th year computer science major at the University of California: San Diego. I am expected to graduate with a Bachelor of Science Degree in June 2022. My interests in computer science are in web development, computer graphics, and game design. My interests outside of computer science include hiking, 3D modeling, and digital art.
 
 ### Fenghao Yang
-![Fenghao Picture]()  
-[Fenghao Profile]()  
-Short Description **TODO**  
