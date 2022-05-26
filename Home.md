@@ -2,10 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/cmwall0605/cse112-sp22-group8/main/admin/misc/CSE112-Team-8-Cre8tors-Logo.png" alt="Team Cre8tors logo" width="300"> 
 
-## Values
-### Simplicity & Organization
-### User Centered Thinking
-### Transparency
+Our Values are simplicity, organization, user centered thinking, and transparency.
 ## Meet the Team!
 ### Dzhangir Bayandarov
 
