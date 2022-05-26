@@ -187,18 +187,17 @@ saves cycle count to local storage after every completed session.
 
 * [HeaderComp](#HeaderComp)
     * [new HeaderComp()](#new_HeaderComp_new)
-    * _instance_
-        * [.completedCycles](#HeaderComp+completedCycles)
-        * [.completedCycles](#HeaderComp+completedCycles)
-        * [.isNewCycle](#HeaderComp+isNewCycle)
-        * [.isNewCycle](#HeaderComp+isNewCycle)
-        * [.page](#HeaderComp+page)
-        * [.page](#HeaderComp+page)
-        * [.connectedCallback()](#HeaderComp+connectedCallback)
-        * [.renderCompletedCount()](#HeaderComp+renderCompletedCount)
-        * [.renderSettings()](#HeaderComp+renderSettings)
-    * _static_
-        * [.createDate()](#HeaderComp.createDate) ⇒ <code>string</code>
+    * [.completedCycles](#HeaderComp+completedCycles)
+    * [.completedCycles](#HeaderComp+completedCycles)
+    * [.isNewCycle](#HeaderComp+isNewCycle)
+    * [.isNewCycle](#HeaderComp+isNewCycle)
+    * [.page](#HeaderComp+page)
+    * [.page](#HeaderComp+page)
+    * [.connectedCallback()](#HeaderComp+connectedCallback)
+    * [.attributeChangedCallback(name, oldValue, newValue)](#HeaderComp+attributeChangedCallback)
+    * [.renderCounter()](#HeaderComp+renderCounter)
+    * [.renderCompletedCount()](#HeaderComp+renderCompletedCount)
+    * [.renderSettings()](#HeaderComp+renderSettings)
 
 <a name="new_HeaderComp_new"></a>
 
@@ -247,6 +246,26 @@ Set isnewcycle
 Called when the header is applied to the DOM; Sets up the header.
 
 **Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp+attributeChangedCallback"></a>
+
+### headerComp.attributeChangedCallback(name, oldValue, newValue)
+Called when an attribute's value is changed. Specifically used to change
+The completed cycles and to remove the nav section when the timer starts.
+
+**Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>String</code> | The name of the attribute being changed |
+| oldValue | <code>String</code> | The old value of the given attribute |
+| newValue | <code>String</code> | The new value of the given attribute |
+
+<a name="HeaderComp+renderCounter"></a>
+
+### headerComp.renderCounter()
+Renders the pomo counter in the header (bottom left).
+
+**Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp+renderCompletedCount"></a>
 
 ### headerComp.renderCompletedCount()
@@ -260,14 +279,6 @@ cycles properties.
 Create and renders the settings pop up page
 
 **Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
-<a name="HeaderComp.createDate"></a>
-
-### HeaderComp.createDate() ⇒ <code>string</code>
-Creates the text for the date element. Uses the JS Date object to generate
-the date.
-
-**Kind**: static method of [<code>HeaderComp</code>](#HeaderComp)  
-**Returns**: <code>string</code> - today's date  
 <a name="TaskItem"></a>
 
 ## TaskItem
