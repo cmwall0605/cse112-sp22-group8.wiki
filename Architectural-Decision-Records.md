@@ -196,3 +196,244 @@ The add tutorials option was chosen because we felt that while it may be a bit i
 ## Consequences
 This could possibly be another option given in the trap door options menu to enable or disable the tutorial. Additionally, we would need to keep track of what tutorials were shown so that the user won't need to sit through the same tutorials twice.
 
+# 008 - Timer as Home Page
+* Date: 05/11/2022
+* Status: COMPLETED
+
+## Context and Problem Statement
+* **Context:**
+
+Devs and users have found the timer to be initially confusing since it starts on the task list page like a todo list and doesn't immediately appear to be a pomo timer.
+
+## Considered Options
+* Leave as is (no work)
+* Make timer page new homepage (requires refactoring)
+
+## Decision Outcome
+
+**Chosen option:** 
+We decided the timer page should be the new homepage as that makes it more clear what our product is. 
+
+## Consequences
+We will have to do more refactoring.
+
+# 009 - Edit Tasks on Timer Page
+* Date: 05/11/2022
+* Status: COMPLETED
+
+## Context and Problem Statement
+* **Context:**
+
+Since we are setting the timer as the homepage, we need to be able to edit tasks from there. 
+
+## Considered Options
+* Integrate To-do list into timer page
+* Leave pages separate, use modal to select task from Storage system
+  * Enforce task selection
+  * Don't enforce task selection
+
+[Userflow diagrams and rough wireframes](../design-diagrams/editTasksModalAndTimerPageFlows.pdf)
+
+## Decision Outcome
+
+**Chosen option:** 
+We will leave the pages separate and use the modal to select a task. We will try to implement it in a modular manner so that we can decide on enforcing task selection later. 
+
+## Consequences
+A GitHub Issue has been made. This task will be a moderate one relative to others. 
+
+# 010 - Dry Website
+* Date: 05/22/22
+  * (Originally created 05/18/22 on paper and was converted in markdown on 05/22)
+* Status: COMPLETED
+
+## Context and Problem Statement
+Website is far too dry. Looks like it was made by an AI running on AA batteries.
+
+## Considered Options
+* Mascot to spice things up, add personality to an otherwise blah website
+  * [+] More fun
+  * [-] Might be gaudy
+  * [-] Might be distracting
+* Refinement of what we have
+  * [+] The little things are what matter
+  * [-] A lot of effort
+## Decision Outcome
+
+**Chosen option:** Both  
+We will be going with both options, though more of a focus on the mascot. This
+is because the mascot, while potentially gaudy, can add a lot of personality
+without much effort (see GitHub). We can still implement improvements to the UI,
+but it would be alright if it isn't the most beautiful website on earth. As long
+as it looks nice that should be good enough.
+
+## Consequences
+We need to design a mascot (or possibly hire someone) and then implement it into
+the UI of the website in a non-intrusive way. We also need to improve the UI
+through polish.
+
+# 011 - Web Components
+* Date: 05/22/22
+  * (Originally created 05/18/22 on paper and was converted in markdown on 05/22)
+* Status: COMPLETED
+
+## Context and Problem Statement
+Right now we are stuck between HTML elements and Web components. This mishmash of
+structures in the HTML is rather confusing from a developer perspective.
+Additionally, a ton of our static HTML is extremely un-semantic and so it reaps
+none of the benefits that could possibly come from doing HTML.
+
+## Considered Options
+* Web Components
+  * [+] We are a web app so any cons with web components is null and void.
+  * [-] Fully committing would take time
+* HTML
+  * [+] Possibly easier
+  * [-] Less in line with the essence of our website.
+## Decision Outcome
+
+**Chosen option:** Web Components. This will most likely be more work, but the
+effort will be well worth it. For starters, it would give us a ton of
+mobility for our components, allowing us to have more ease of use with manipulating the
+UI. Additionally, it will provide far more simplicity and organization from a DX
+point of view which would help speed up processes that otherwise could have
+been bogged down in confusion.
+
+
+## Consequences
+Things that would need to happen is removing a ton of the elements statically
+created in the HTML file and migrate their construction into web components.
+This is especially true for the timer and stats visualizations, which would
+require careful consideration as to how it will be moved.
+
+# RECORD NUMBER - ISSUE
+* Date: 05/22/22
+  * (Originally created 05/21/22 on whiteboard and was converted to markdown on 
+    05/22)
+* Status: COMPLETED
+
+## Context and Problem Statement
+We were planning on adding a new-user system. Essentially, now that you can
+start the timer without a task, we should be able to tell the user as a
+warning that they don't have a task enabled incase they forgot to choose/create
+one (and it also allows us to sneak our opinionated approach on the Pomodoro
+process onto the user). The user can either choose a created task, create a new
+one, or just continue onwards. The user can also have the option of disabling
+this option if they are not the type to make tasks. However, we are planning on
+having a logic system for "noobs". Essentially, when the user first enter the
+page, they will be marked  as a noob. A noob will not receive this pop up and
+will be able to run the start task. In other words, a noob will not be prompted
+to choose/create a task. However, after every session, the noob will be asked if
+they wish to continue or create a task. They can either continue and stay a
+noob, or create a task. They will then be redirected to the task page and will
+no longer be marked a noob (they can also be unmarked by perusing the top bar
+and going to the task page on their own). Once they are no longer a noob, they
+will now receive the warning if they don't have a task (and they can also disable it).  
+The logic behind this is that there are two big things going on with the
+Pomodoro timer: the timer and the task management, both of which have the
+purpose of improving time management. The timer is meant to act as a micro time
+management where the user learns to stay focused on 25 minute intervals and
+adhere to some form of immediate regiment. The the task management is meant to
+act as a macro time management, where the user can begin to consider managing
+their time on a larger scale, that is they can plan out their day with tasks and
+manage not just their immediate time but their entire day. With this in mind, we
+must look back to our audience and see that many of the people coming in are
+people with poor management skills but are willing to change. If we gave both
+tools to the user, they might get easily burned out trying learn how to manage
+both their immediate time and their long term time. So we first give them the
+ability to manage their "micro", and we don't bring up the idea of tasks to them
+so that we don't overload them immediately. The hope is that once they
+participate with the timer long enough, they will have a fair handling of the
+immediate time management (or at least  a tolerance to it), and they would then
+begin to explore into other options. At this point now that they have the micro
+down, they can begin to learn the macro, which is the task system. But it hinges
+the idea that without learning how to control the micro, how can we expect them
+to have a handle on the macro?  
+There was some contention on this point because James though this would
+undermine our opinionated natured for the user and may frustrate users who would
+want tasks immediately, but we decided to go through with implementation with A/B
+testing as a compromise (have the noob system enabled for some and disabled for
+others to see which types of users have a better retention).  
+TL;DR : 1st time visitors won't be asked to set up tasks until they are 
+comfortable with the timer system. After they enter the task page, they 
+will be unmarked as "noobs" and will be prompted with warnings to have a task 
+when starting the timer without one
+
+## Considered Options
+* Implement this?
+  * [+] This implementation could benefit users because it would  allow for 
+    users to ease into the pomodoro timer process. first getting used to working
+    on a timer and then getting used to the task list.
+  * [-] This possibly would undermine the opinionated nature of our website, 
+    allowing for users to skip the Pomodoro process as intended or worse, not 
+    even realize that the process exists.
+  * [] A bit of extra effort into setting up this logic (though honest it is not
+    a whole lot).
+
+## Decision Outcome
+
+**Chosen option:** Implement with a caveat. Will will be implementing this on
+the condition that we will do A/B testing and analytics to see if this desicion
+truly does increase user retention or if adding the warning for everyone is
+better.
+
+
+## Consequences
+The logic for determining if the warning should occur needs to be implemented.
+
+# RECORD NUMBER - ISSUE
+* Date: 05/22/22
+  * (Originally created 05/21/22 in meeting and was converted to markdown on 
+    05/22)
+* Status: COMPLETED
+
+## Context and Problem Statement
+we should have a universal main.css file which houses all the rules which are
+shared by all three pages and then throw all the remaining styles into the HTML.
+This is so that the user only needs to download the main.css once to get all the
+shared info, the html file, the js, and the web components. The big reason is
+that instead of each html file having a separate css file which needs to be
+downloaded by the user, they only need 1 file (main.css) and any spare rules
+will be put the HTML.
+
+## Considered Options
+* Implement this?
+  * [+] We will have a universal main.css file to maintain consistency
+  * [+] CSS files will be a lot of organized, simple and consistent.
+  * [-] A fair amount of legwork for a little bit of benefits provided.
+
+## Decision Outcome
+
+**Chosen option:** We will be implementing this because it will provide good
+benefits to simplicity and organization of the code base.
+
+
+## Consequences
+We would need to have some focus on determining what rules are universal and
+which ones are not. We would need to take the universal rules and put them into
+a css file and the rest will be placed in their respective HTML file.
+
+# 014 - Remove Date
+* Date: 05/24/22
+* Status: COMPLETED
+
+## Context and Problem Statement
+A minor design issue is that we felt should be mentioned. Currently the top left
+displays the date, but honestly this would never be useful. On the desktop the
+date is constantly shown on the bottom right so it is entirely redundant and on
+mobile, often the date is shown in the toolbar in the top so it again acts as
+redundant info.
+
+## Considered Options
+* Remove the Date
+  * [+] Less visual clutter.
+  * [+] Less redundant data being thrown at the user.
+
+## Decision Outcome
+
+**Chosen option:** Remove the Date
+
+
+## Consequences
+The date should be replaced with something meaningful.
+
