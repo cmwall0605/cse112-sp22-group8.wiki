@@ -84,5 +84,5 @@ When some issue needs to be addressed, it should first have an issue created in 
 # Minification
 [auto-minify](https://github.com/marketplace/actions/auto-minify) is the GitHub Action which is being used to decrease the size of the source files for the website so that the user does not need to load in as much to get on the website. All JS and CSS files in source are minified and sent to a seperate branch, gh-pages, which is used to host the website.
 ## Usage
-auto-minify automatically occurs on push via [GitHub Actions](https://github.com/Zihaokong/cse110-w21-group27/actions/workflows/minification.yml)
+auto-minify automatically occurs on push via [GitHub Actions](https://github.com/Zihaokong/cse110-w21-group27/actions/workflows/minification.yml) 
 (Inherited from [Group 27 Wiki](https://github.com/Zihaokong/cse110-w21-group27/wiki/Pipeline-Documentation))
