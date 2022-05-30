@@ -19,6 +19,10 @@ their event listeners. Keeps track of task items and stores/loads their info
 for local storage. Additionally, keeps track of the task item to be played
 and stores it into local storage for the timer.</p>
 </dd>
+<dt><a href="#TimerComp">TimerComp</a></dt>
+<dd><p>This file defines the <timer-comp> web components and its functions,
+also implements the behaviors of timer.</p>
+</dd>
 </dl>
 
 ## Members
@@ -88,30 +92,8 @@ their usage, will open or close the modal.</p>
 <dd><p>Closing or leaving page will remove the TaskList object,
 trigger determineSessionDate(), and log the currentDate time</p>
 </dd>
-<dt><a href="#timerPageInit">timerPageInit()</a></dt>
+<dt><a href="#timerOnLoad">timerOnLoad()</a></dt>
 <dd><p>Initialize the timer page. Render required HTML elements.</p>
-</dd>
-<dt><a href="#timerLengthInit">timerLengthInit()</a></dt>
-<dd><p>Initialize the timer&#39;s length. Initialize them to default value if not previously set.</p>
-</dd>
-<dt><a href="#taskSelectInit">taskSelectInit()</a></dt>
-<dd><p>Used to initialize the task selection dropdown in the create-task form.
-Fills the dropdown with the different tasks from the tasks page.</p>
-</dd>
-<dt><a href="#updateTimerLength">updateTimerLength(lengthType)</a></dt>
-<dd><p>Currently, the HTML element&#39;s ID should be the same as the name for the local storage.</p>
-</dd>
-<dt><a href="#setProgress">setProgress(percent)</a></dt>
-<dd><p>Change the style of current timer circle.</p>
-</dd>
-<dt><a href="#resetProgressRing">resetProgressRing()</a></dt>
-<dd><p>Reset progress ring percentage to 0</p>
-</dd>
-<dt><a href="#hideButtons">hideButtons()</a></dt>
-<dd><p>Hide all the different button elements below the timer</p>
-</dd>
-<dt><a href="#displayBreakComplete">displayBreakComplete()</a></dt>
-<dd><p>Display break complete modal, and sound.</p>
 </dd>
 <dt><a href="#autoContinue">autoContinue()</a></dt>
 <dd><p>Automatically continue to next phase</p>
@@ -122,37 +104,14 @@ Fills the dropdown with the different tasks from the tasks page.</p>
 <dt><a href="#changeTask">changeTask()</a></dt>
 <dd><p>Change the current task, go back to task page.</p>
 </dd>
-<dt><a href="#displayBreak">displayBreak()</a></dt>
-<dd><p>Display break page, play sound and change appearance of website.</p>
-</dd>
 <dt><a href="#startBreak">startBreak()</a></dt>
 <dd><p>Start counter for break.</p>
 </dd>
 <dt><a href="#deselectTask">deselectTask()</a></dt>
 <dd><p>Deselects the current task</p>
 </dd>
-<dt><a href="#startButton">startButton()</a></dt>
-<dd><p>Open the create-task form or start the pomodoro timer
-depending on whether a task is already selected</p>
-</dd>
-<dt><a href="#dontShow">dontShow()</a></dt>
-<dd><p>Toggles the task creation menu based on the checkmark.
-This is done via the localStorage variable disable-create-menu.</p>
-</dd>
-<dt><a href="#chooseTask">chooseTask()</a></dt>
-<dd><p>Disables the create a task options if a task was selected.</p>
-</dd>
 <dt><a href="#startTimer">startTimer()</a></dt>
 <dd><p>Start the pomodoro timer for current task.</p>
-</dd>
-<dt><a href="#start">start(mins, secs)</a></dt>
-<dd><p>Set a timer that count down for 60 second.</p>
-</dd>
-<dt><a href="#secondsTimer">secondsTimer(startTime, totalSeconds)</a></dt>
-<dd><p>The helper function used for setInterval() to achieve the dynamic timer functionality.</p>
-</dd>
-<dt><a href="#renderTimer">renderTimer(minutes, seconds)</a></dt>
-<dd><p>Dynamically renders the HTML elements of the running timer.</p>
 </dd>
 <dt><a href="#finishedTask">finishedTask()</a></dt>
 <dd><p>The function to be called when a timer runs out, or in another word when the
@@ -162,17 +121,8 @@ task is finished. It should set the related HTML elements properly and stop the 
 <dd><p>Used by the create-task form to create a task
 Called when the create-task Start button is called</p>
 </dd>
-<dt><a href="#distractionCount">distractionCount()</a></dt>
-<dd><p>Used to increment distraction count.</p>
-</dd>
-<dt><a href="#displayFailModal">displayFailModal()</a></dt>
-<dd><p>Display modal for fail.</p>
-</dd>
 <dt><a href="#failSession">failSession()</a></dt>
 <dd><p>go back to task page because session is failed.</p>
-</dd>
-<dt><a href="#quitFailModal">quitFailModal()</a></dt>
-<dd><p>do not fail current task.</p>
 </dd>
 </dl>
 
@@ -668,6 +618,161 @@ call, it opens the play modal and sets the current task
 | --- | --- | --- |
 | event | <code>Event</code> | the event which triggered this function; it's target                      should be the button of the task to be played. |
 
+<a name="TimerComp"></a>
+
+## TimerComp
+This file defines the <timer-comp> web components and its functions,
+also implements the behaviors of timer.
+
+**Kind**: global class  
+
+* [TimerComp](#TimerComp)
+    * [new TimerComp()](#new_TimerComp_new)
+    * _instance_
+        * [.dataMinutesLeft](#TimerComp+dataMinutesLeft)
+        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft)
+        * [.dataRunning](#TimerComp+dataRunning)
+        * [.dataMinutesLeft](#TimerComp+dataMinutesLeft) ⇒ <code>string</code>
+        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft) ⇒ <code>string</code>
+        * [.dataRunning](#TimerComp+dataRunning) ⇒ <code>string</code>
+        * [.attributeChangedCallback(name, oldValue, newValue)](#TimerComp+attributeChangedCallback)
+        * [.connectedCallback()](#TimerComp+connectedCallback)
+        * [.resetProgressRing()](#TimerComp+resetProgressRing)
+        * [.setProgress(percent)](#TimerComp+setProgress)
+        * [.start()](#TimerComp+start)
+        * [.secondsTimer(startTime, totalSeconds)](#TimerComp+secondsTimer)
+        * [.stopTimer()](#TimerComp+stopTimer)
+    * _static_
+        * [.observedAttributes](#TimerComp.observedAttributes) ⇒ <code>object</code>
+
+<a name="new_TimerComp_new"></a>
+
+### new TimerComp()
+Constructor which attaches a shadow root to this element in open mode
+
+<a name="TimerComp+dataMinutesLeft"></a>
+
+### timerComp.dataMinutesLeft
+Sets minutes on timer
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| newValue | <code>string</code> | minutes left |
+
+<a name="TimerComp+dataSecondsLeft"></a>
+
+### timerComp.dataSecondsLeft
+Sets seconds on timer
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| newValue | <code>string</code> | seconds left |
+
+<a name="TimerComp+dataRunning"></a>
+
+### timerComp.dataRunning
+Sets whether timer is running
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| newValue | <code>string</code> | true if timer is running, false otherwise |
+
+<a name="TimerComp+dataMinutesLeft"></a>
+
+### timerComp.dataMinutesLeft ⇒ <code>string</code>
+Gets number of minutes on timer
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+**Returns**: <code>string</code> - number of minutes left on timer  
+<a name="TimerComp+dataSecondsLeft"></a>
+
+### timerComp.dataSecondsLeft ⇒ <code>string</code>
+Gets number of seconds on timer
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+**Returns**: <code>string</code> - number of seconds left on timer  
+<a name="TimerComp+dataRunning"></a>
+
+### timerComp.dataRunning ⇒ <code>string</code>
+Gets whether timer is running
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+**Returns**: <code>string</code> - true if timer is running, false otherwise  
+<a name="TimerComp+attributeChangedCallback"></a>
+
+### timerComp.attributeChangedCallback(name, oldValue, newValue)
+Called when an attribute is changed. Triggers timer to start. Also
+changes display of timer when minutesLeft or secondsLeft are changed.
+
+**Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| oldValue | <code>\*</code> | 
+| newValue | <code>\*</code> | 
+
+<a name="TimerComp+connectedCallback"></a>
+
+### timerComp.connectedCallback()
+Called when the header is applied to the DOM; Sets up html, links css, and
+sets initial timer ring display.
+
+**Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
+<a name="TimerComp+resetProgressRing"></a>
+
+### timerComp.resetProgressRing()
+Reset progress ring percentage to 0
+
+**Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
+<a name="TimerComp+setProgress"></a>
+
+### timerComp.setProgress(percent)
+Change the style of current timer circle.
+
+**Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| percent | <code>number</code> | percentage of current progress bar. |
+
+<a name="TimerComp+start"></a>
+
+### timerComp.start()
+Start the timer countdown
+
+**Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
+<a name="TimerComp+secondsTimer"></a>
+
+### timerComp.secondsTimer(startTime, totalSeconds)
+The helper function used for setInterval() to achieve the dynamic timer functionality.
+
+**Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| startTime | <code>number</code> | the start time for the timer |
+| totalSeconds | <code>number</code> | the totally needed seconds for the timer to run |
+
+<a name="TimerComp+stopTimer"></a>
+
+### timerComp.stopTimer()
+When timer reaches zero, stop the timer
+
+**Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
+<a name="TimerComp.observedAttributes"></a>
+
+### TimerComp.observedAttributes ⇒ <code>object</code>
+Returns observed attributes
+
+**Kind**: static property of [<code>TimerComp</code>](#TimerComp)  
+**Returns**: <code>object</code> - observed attributes of the web component  
 <a name="statsList"></a>
 
 ## statsList
@@ -780,63 +885,10 @@ Closing or leaving page will remove the TaskList object,
 trigger determineSessionDate(), and log the currentDate time
 
 **Kind**: global function  
-<a name="timerPageInit"></a>
+<a name="timerOnLoad"></a>
 
-## timerPageInit()
+## timerOnLoad()
 Initialize the timer page. Render required HTML elements.
-
-**Kind**: global function  
-<a name="timerLengthInit"></a>
-
-## timerLengthInit()
-Initialize the timer's length. Initialize them to default value if not previously set.
-
-**Kind**: global function  
-<a name="taskSelectInit"></a>
-
-## taskSelectInit()
-Used to initialize the task selection dropdown in the create-task form.
-Fills the dropdown with the different tasks from the tasks page.
-
-**Kind**: global function  
-<a name="updateTimerLength"></a>
-
-## updateTimerLength(lengthType)
-Currently, the HTML element's ID should be the same as the name for the local storage.
-
-**Kind**: global function  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| lengthType | <code>string</code> | the identifier for which timer's length. |
-
-<a name="setProgress"></a>
-
-## setProgress(percent)
-Change the style of current timer circle.
-
-**Kind**: global function  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| percent | <code>number</code> | percentage of current progress bar. |
-
-<a name="resetProgressRing"></a>
-
-## resetProgressRing()
-Reset progress ring percentage to 0
-
-**Kind**: global function  
-<a name="hideButtons"></a>
-
-## hideButtons()
-Hide all the different button elements below the timer
-
-**Kind**: global function  
-<a name="displayBreakComplete"></a>
-
-## displayBreakComplete()
-Display break complete modal, and sound.
 
 **Kind**: global function  
 <a name="autoContinue"></a>
@@ -857,12 +909,6 @@ Continue on current task, start another pomo.
 Change the current task, go back to task page.
 
 **Kind**: global function  
-<a name="displayBreak"></a>
-
-## displayBreak()
-Display break page, play sound and change appearance of website.
-
-**Kind**: global function  
 <a name="startBreak"></a>
 
 ## startBreak()
@@ -875,68 +921,12 @@ Start counter for break.
 Deselects the current task
 
 **Kind**: global function  
-<a name="startButton"></a>
-
-## startButton()
-Open the create-task form or start the pomodoro timer
-depending on whether a task is already selected
-
-**Kind**: global function  
-<a name="dontShow"></a>
-
-## dontShow()
-Toggles the task creation menu based on the checkmark.
-This is done via the localStorage variable disable-create-menu.
-
-**Kind**: global function  
-<a name="chooseTask"></a>
-
-## chooseTask()
-Disables the create a task options if a task was selected.
-
-**Kind**: global function  
 <a name="startTimer"></a>
 
 ## startTimer()
 Start the pomodoro timer for current task.
 
 **Kind**: global function  
-<a name="start"></a>
-
-## start(mins, secs)
-Set a timer that count down for 60 second.
-
-**Kind**: global function  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| mins | <code>integer</code> | minute of timer |
-| secs | <code>integer</code> | second of timer |
-
-<a name="secondsTimer"></a>
-
-## secondsTimer(startTime, totalSeconds)
-The helper function used for setInterval() to achieve the dynamic timer functionality.
-
-**Kind**: global function  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| startTime | <code>number</code> | the start time for the timer |
-| totalSeconds | <code>number</code> | the totally needed seconds for the timer to run |
-
-<a name="renderTimer"></a>
-
-## renderTimer(minutes, seconds)
-Dynamically renders the HTML elements of the running timer.
-
-**Kind**: global function  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| minutes | <code>number</code> | minutes of the timer |
-| seconds | <code>number</code> | seconds of the timer |
-
 <a name="finishedTask"></a>
 
 ## finishedTask()
@@ -951,27 +941,9 @@ Used by the create-task form to create a task
 Called when the create-task Start button is called
 
 **Kind**: global function  
-<a name="distractionCount"></a>
-
-## distractionCount()
-Used to increment distraction count.
-
-**Kind**: global function  
-<a name="displayFailModal"></a>
-
-## displayFailModal()
-Display modal for fail.
-
-**Kind**: global function  
 <a name="failSession"></a>
 
 ## failSession()
 go back to task page because session is failed.
-
-**Kind**: global function  
-<a name="quitFailModal"></a>
-
-## quitFailModal()
-do not fail current task.
 
 **Kind**: global function  
