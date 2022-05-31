@@ -52,24 +52,9 @@ Calculate the difference of days since the last visit. If it is not the same
 work day, create the new object with the current number in counters and add
 to the list. Reset the counters current work day.</p>
 </dd>
-<dt><a href="#openInfoModal">openInfoModal()</a></dt>
-<dd><p>Change the display of the info-modal modal to open</p>
-</dd>
-<dt><a href="#closeInfoModal">closeInfoModal()</a></dt>
-<dd><p>Change the display of the info-modal modal to close</p>
-</dd>
 <dt><a href="#resetStats">resetStats()</a></dt>
 <dd><p>Function when the &#39;reset&#39; button is clicked.
  It will set statsList to be empty list, and reset all the counters.</p>
-</dd>
-<dt><a href="#loadHandler">loadHandler()</a></dt>
-<dd><p>Function is called on window load. Calculates and displays statistics.</p>
-</dd>
-<dt><a href="#eventCloseStatsModal">eventCloseStatsModal()</a></dt>
-<dd><p>Close stats modal if click outside</p>
-</dd>
-<dt><a href="#unloadHandler">unloadHandler()</a></dt>
-<dd><p>Closing or leaving the page will add the modified statsList into localStorage</p>
 </dd>
 <dt><a href="#openModal">openModal()</a></dt>
 <dd><p>Function which sets the modal&#39;s display to be block</p>
@@ -137,17 +122,20 @@ saves cycle count to local storage after every completed session.
 
 * [HeaderComp](#HeaderComp)
     * [new HeaderComp()](#new_HeaderComp_new)
-    * [.completedCycles](#HeaderComp+completedCycles)
-    * [.completedCycles](#HeaderComp+completedCycles)
-    * [.isNewCycle](#HeaderComp+isNewCycle)
-    * [.isNewCycle](#HeaderComp+isNewCycle)
-    * [.page](#HeaderComp+page)
-    * [.page](#HeaderComp+page)
-    * [.connectedCallback()](#HeaderComp+connectedCallback)
-    * [.attributeChangedCallback(name, oldValue, newValue)](#HeaderComp+attributeChangedCallback)
-    * [.renderCounter()](#HeaderComp+renderCounter)
-    * [.renderCompletedCount()](#HeaderComp+renderCompletedCount)
-    * [.renderSettings()](#HeaderComp+renderSettings)
+    * _instance_
+        * [.completedCycles](#HeaderComp+completedCycles)
+        * [.completedCycles](#HeaderComp+completedCycles)
+        * [.isNewCycle](#HeaderComp+isNewCycle)
+        * [.isNewCycle](#HeaderComp+isNewCycle)
+        * [.page](#HeaderComp+page)
+        * [.page](#HeaderComp+page)
+        * [.connectedCallback()](#HeaderComp+connectedCallback)
+        * [.attributeChangedCallback(name, oldValue, newValue)](#HeaderComp+attributeChangedCallback)
+        * [.renderCounter()](#HeaderComp+renderCounter)
+        * [.renderCompletedCount()](#HeaderComp+renderCompletedCount)
+        * [.renderSettings()](#HeaderComp+renderSettings)
+    * _static_
+        * [.determineSessionDate()](#HeaderComp.determineSessionDate)
 
 <a name="new_HeaderComp_new"></a>
 
@@ -229,6 +217,15 @@ cycles properties.
 Create and renders the settings pop up page
 
 **Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp.determineSessionDate"></a>
+
+### HeaderComp.determineSessionDate()
+To determine the current date when the user accessing to the index.html.
+Calculate the difference of days since the last visit. If it is not the same
+work day, create the new object with the current number in counters and add
+to the list. Reset the counters current work day.
+
+**Kind**: static method of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="TaskItem"></a>
 
 ## TaskItem
@@ -804,41 +801,11 @@ work day, create the new object with the current number in counters and add
 to the list. Reset the counters current work day.
 
 **Kind**: global function  
-<a name="openInfoModal"></a>
-
-## openInfoModal()
-Change the display of the info-modal modal to open
-
-**Kind**: global function  
-<a name="closeInfoModal"></a>
-
-## closeInfoModal()
-Change the display of the info-modal modal to close
-
-**Kind**: global function  
 <a name="resetStats"></a>
 
 ## resetStats()
 Function when the 'reset' button is clicked.
  It will set statsList to be empty list, and reset all the counters.
-
-**Kind**: global function  
-<a name="loadHandler"></a>
-
-## loadHandler()
-Function is called on window load. Calculates and displays statistics.
-
-**Kind**: global function  
-<a name="eventCloseStatsModal"></a>
-
-## eventCloseStatsModal()
-Close stats modal if click outside
-
-**Kind**: global function  
-<a name="unloadHandler"></a>
-
-## unloadHandler()
-Closing or leaving the page will add the modified statsList into localStorage
 
 **Kind**: global function  
 <a name="openModal"></a>
