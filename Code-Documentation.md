@@ -239,12 +239,12 @@ complete, which it gets from the task list.
     * [new TaskItem()](#new_TaskItem_new)
     * _instance_
         * [.name](#TaskItem+name)
-        * [.current](#TaskItem+current)
-        * [.number](#TaskItem+number)
-        * [.completed](#TaskItem+completed)
         * [.name](#TaskItem+name)
         * [.current](#TaskItem+current)
+        * [.current](#TaskItem+current)
         * [.number](#TaskItem+number)
+        * [.number](#TaskItem+number)
+        * [.completed](#TaskItem+completed)
         * [.completed](#TaskItem+completed)
         * [.checkmark](#TaskItem+checkmark)
         * [.taskName](#TaskItem+taskName)
@@ -273,24 +273,6 @@ Constructor which attaches a shadow root to this element in open mode
 Name of the task item given by the user.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
-<a name="TaskItem+current"></a>
-
-### taskItem.current
-The current amount of completed pomos on the task.
-
-**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
-<a name="TaskItem+number"></a>
-
-### taskItem.number
-The estimated amount of pomos on the task.
-
-**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
-<a name="TaskItem+completed"></a>
-
-### taskItem.completed
-Wheter or not the task is completed.
-
-**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+name"></a>
 
 ### taskItem.name
@@ -303,10 +285,28 @@ Name of the task item given by the user.
 The current amount of completed pomos on the task.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+current"></a>
+
+### taskItem.current
+The current amount of completed pomos on the task.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+number"></a>
 
 ### taskItem.number
 The estimated amount of pomos on the task.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+number"></a>
+
+### taskItem.number
+The estimated amount of pomos on the task.
+
+**Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem+completed"></a>
+
+### taskItem.completed
+Wheter or not the task is completed.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+completed"></a>
@@ -627,10 +627,10 @@ also implements the behaviors of timer.
     * [new TimerComp()](#new_TimerComp_new)
     * _instance_
         * [.dataMinutesLeft](#TimerComp+dataMinutesLeft)
-        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft)
-        * [.dataRunning](#TimerComp+dataRunning)
         * [.dataMinutesLeft](#TimerComp+dataMinutesLeft) ⇒ <code>string</code>
+        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft)
         * [.dataSecondsLeft](#TimerComp+dataSecondsLeft) ⇒ <code>string</code>
+        * [.dataRunning](#TimerComp+dataRunning)
         * [.dataRunning](#TimerComp+dataRunning) ⇒ <code>string</code>
         * [.attributeChangedCallback(name, oldValue, newValue)](#TimerComp+attributeChangedCallback)
         * [.connectedCallback()](#TimerComp+connectedCallback)
@@ -658,6 +658,13 @@ Sets minutes on timer
 | --- | --- | --- |
 | newValue | <code>string</code> | minutes left |
 
+<a name="TimerComp+dataMinutesLeft"></a>
+
+### timerComp.dataMinutesLeft ⇒ <code>string</code>
+Gets number of minutes on timer
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+**Returns**: <code>string</code> - number of minutes left on timer  
 <a name="TimerComp+dataSecondsLeft"></a>
 
 ### timerComp.dataSecondsLeft
@@ -669,6 +676,13 @@ Sets seconds on timer
 | --- | --- | --- |
 | newValue | <code>string</code> | seconds left |
 
+<a name="TimerComp+dataSecondsLeft"></a>
+
+### timerComp.dataSecondsLeft ⇒ <code>string</code>
+Gets number of seconds on timer
+
+**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
+**Returns**: <code>string</code> - number of seconds left on timer  
 <a name="TimerComp+dataRunning"></a>
 
 ### timerComp.dataRunning
@@ -680,20 +694,6 @@ Sets whether timer is running
 | --- | --- | --- |
 | newValue | <code>string</code> | true if timer is running, false otherwise |
 
-<a name="TimerComp+dataMinutesLeft"></a>
-
-### timerComp.dataMinutesLeft ⇒ <code>string</code>
-Gets number of minutes on timer
-
-**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-**Returns**: <code>string</code> - number of minutes left on timer  
-<a name="TimerComp+dataSecondsLeft"></a>
-
-### timerComp.dataSecondsLeft ⇒ <code>string</code>
-Gets number of seconds on timer
-
-**Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-**Returns**: <code>string</code> - number of seconds left on timer  
 <a name="TimerComp+dataRunning"></a>
 
 ### timerComp.dataRunning ⇒ <code>string</code>
