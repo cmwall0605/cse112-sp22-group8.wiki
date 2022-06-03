@@ -70,7 +70,7 @@ beforeEach(() => {
 ## Running Tests
 To run a Cypress test:
 1. In Visual Studio Code, open the terminal (`` Ctrl+Shift+` ``).
-2. Execute `npx cypress open` into the console. This should open up a new window.
+2. Execute `npm run cypress-test` into the console. This should open up a new window.
 3. Inside the window on the left-hand side there should be a series of tests
 4. Click on the test you wish to run. Google Chrome should now open and show your test running on the website.
 ## FAQ
