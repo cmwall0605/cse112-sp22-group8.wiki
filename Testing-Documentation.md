@@ -64,7 +64,7 @@ describe('Description of sub-group of tests', () => {
 * Generally, each describe should have a `beforeEach` function which should make cypress visit the website. The code generally should be: 
 ```
 beforeEach(() => {
-  cy.visit('http://127.0.0.1:5501/source/index.html');
+  cy.visit('http://127.0.0.1:5501/PATH/TO/HTML');
 });
 ```
 ## Running Tests
