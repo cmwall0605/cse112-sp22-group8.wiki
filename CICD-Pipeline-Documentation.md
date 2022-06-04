@@ -2,19 +2,38 @@
 Our pipeline currently enforces linting/styling guidelines at pre-commits with [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/). At pull requests, code quality is ensured via unit testing with [Jest](https://jestjs.io/). Additionally, the developer and testers can use [Cypress](https://www.cypress.io/) to test E2E locally. The pull request also creates a staging site on Firebase to show the website itself. User testing should be done here as a final precaution to see if any issues from cypress or JEST was missed, which is does using the workflow [minification-and-deployment](https://github.com/cmwall0605/cse112-sp22-group8/blob/main/.github/workflows/minification-and-deployment.yml). For pull requests to be accepted and merged into main, one reviewer needs to review the code, preventing main from being directly pushed to. The only case where main is directly pushed to is to update the workflow of the CI/CD pipeline directly or to add documentation. After the merge, the document is minified to decrease the size of the documents the user needs using [auto-minify](https://github.com/marketplace/actions/auto-minify) and deployed to the Firebase server using the workflow [minification-and-deployment](https://github.com/cmwall0605/cse112-sp22-group8/blob/main/.github/workflows/minification-and-deployment.yml). It finally automates documentation with [JSDoc](https://jsdoc.app/), automatically creating the Code Documentation page on the wiki.
 # Pipeline Download & Installation
 Be sure to go through this before going to the other download instructions
-1. Download [Visual Studio Code](https://code.visualstudio.com/download)
-2. In Visual Studio Code, download the following extensions:
+1. Clone the repo
+   ```sh
+   git clone https://github.com/cmwall0605/cse112-sp22-group8.git
+   ```
+2. Download [Visual Studio Code](https://code.visualstudio.com/download)
+3. In Visual Studio Code, download the following extensions:
    * [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
    * [Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
    * [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
-3. Go to the repository that has the project; make sure that the following files were taken from the git repository:
+4. Go to the repository that has the project; make sure that the following files were taken from the git repository:
    * `package-lock.json`
    * `package.json`
-4. Open up a new terminal in Visual Studio Code  (Terminal > New Terminal or `` Ctrl+Shift+` ``)
-5. Update NodeJS from the [website](https://nodejs.org/en/download/).
-6. Update npm via command in the terminal `npm install -g npm`.
-7. run in the terminal `npm install`. If successful, you will now have a `node_modules` folder.
-8. Afterwards, run `npm run setup` in your terminal (`npm run setup-windows` if on Windows). If successful, you will now have a `.husky` folder and a `.eslintrc.json` file in the root directory.
+5. Open up a new terminal in Visual Studio Code  (Terminal > New Terminal or `` Ctrl+Shift+` ``)
+6. Update NodeJS from the [website](https://nodejs.org/en/download/).
+7. Update npm via command in the terminal.
+   ```sh
+   npm install -g npm
+   ```
+9. Install all of the project packages via
+   ```sh
+   npm install
+   ```
+13. If successful, you will now have a `node_modules` folder.
+14. Afterwards, set up the project by running the set up command in your terminal.
+    ```sh
+    npm run setup
+    ```
+    If on Windows run instead
+    ```sh
+    npm run setup-windows
+    ```
+    If successful, you will now have a `.husky` folder and a `.eslintrc.json` file in the root directory.
 
 # Linting/Styling Documentation
 In this project, we are using [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/). ESLint was used as a way to set up a modular linter, meaning ESLint could have plugins that would let it play nice with other tools such as Prettier and Jest. Prettier is a way to enforce an opinionated code formatter to create homogeneity in the code, with [Airbnb](https://github.com/airbnb/javascript) styling as the default. This is because, after some research, this has become the de facto default styling guide for JavaScript. If the styling conflicts with the goals of our project, we can always change them when met with issues, but otherwise, it would have been arbitrary to start with any styling guide, so we just chose the most popular one.
