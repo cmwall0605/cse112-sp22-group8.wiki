@@ -15,7 +15,7 @@ Be sure to go through this before going to the other download instructions
    * `package-lock.json`
    * `package.json`
 5. Open up a new terminal in Visual Studio Code  (Terminal > New Terminal or `` Ctrl+Shift+` ``)
-6. Update NodeJS from the [website](https://nodejs.org/en/download/).
+6. Update NodeJS from the [website](https://nodejs.org/en/download/) using the LTS version.
 7. Update npm via command in the terminal.
    ```sh
    npm install -g npm
