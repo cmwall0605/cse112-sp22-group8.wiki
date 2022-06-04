@@ -11,8 +11,10 @@ Be sure to go through this before going to the other download instructions
    * `package-lock.json`
    * `package.json`
 4. Open up a new terminal in Visual Studio Code  (Terminal > New Terminal or `` Ctrl+Shift+` ``)
-5. run in the terminal `npm install`. If successful, you will now have a `node_modules` folder.
-6. Afterwards, run `npm run setup` in your terminal (`npm run setup-windows` if on Windows). If duccessful, you will now have a `.husky` folder and a `.eslintrc.json` file in the root directory.
+5. Update NodeJS from the [website](https://nodejs.org/en/download/).
+6. Update npm via command in the terminal `npm install -g npm`.
+7. run in the terminal `npm install`. If successful, you will now have a `node_modules` folder.
+8. Afterwards, run `npm run setup` in your terminal (`npm run setup-windows` if on Windows). If successful, you will now have a `.husky` folder and a `.eslintrc.json` file in the root directory.
 
 # Linting/Styling Documentation
 In this project, we are using [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/). ESLint was used as a way to set up a modular linter, meaning ESLint could have plugins that would let it play nice with other tools such as Prettier and Jest. Prettier is a way to enforce an opinionated code formatter to create homogeneity in the code, with [Airbnb](https://github.com/airbnb/javascript) styling as the default. This is because, after some research, this has become the de facto default styling guide for JavaScript. If the styling conflicts with the goals of our project, we can always change them when met with issues, but otherwise, it would have been arbitrary to start with any styling guide, so we just chose the most popular one.
