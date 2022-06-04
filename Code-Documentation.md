@@ -2,34 +2,54 @@
 
 <dl>
 <dt><a href="#HeaderComp">HeaderComp</a></dt>
-<dd><p>Shows the current date and the current amount of cycles completed.
+<dd><p>&lt;header-comp&gt;</p>
+<p>A webcomponent that exists on the top of every page.</p>
+<p>Shows the logo and the current amount of pomo cycles completed.
 Gets completed cycle count from local storage, if it exists. Increments and
 saves cycle count to local storage after every completed session.</p>
 </dd>
+<dt><a href="#StatsCard">StatsCard</a></dt>
+<dd><p>&lt;stats-card&gt;</p>
+<p>A webcomponent used to display statistic information on the stats page.</p>
+<p>The StatsCard represents a single statistic, and contains an image, a number,
+as well as an overall title describing what the stat represents.</p>
+</dd>
+<dt><a href="#StatsRow">StatsRow</a></dt>
+<dd><p>&lt;stats-row&gt;</p>
+<p>A webcomponent used to group stat-card components.</p>
+<p>The StatsRow represents a the statistics for a single period of time
+(1 day, 7 days, 30 days).</p>
+</dd>
 <dt><a href="#TaskItem">TaskItem</a></dt>
-<dd><p>The component that represents an individual task. Houses the task&#39;s
+<dd><p>&lt;task-item&gt;</p>
+<p>The web component that represents an individual task. Houses the task&#39;s
 information and contains event listeners for play, edit,  delete, and
 complete, which it gets from the task list.</p>
 </dd>
 <dt><a href="#TaskList">TaskList</a></dt>
-<dd><p>The component which acts as the manager for tasks. It has the ability to
+<dd><p>&lt;task-list&gt;</p>
+<p>This webcomponent acts as the manager for tasks. It has the ability to
 create tasks, change ordering of tasks in the list, and houses functionality
 to play, edit, delete, and complete tasks, which the task item references in
 their event listeners. Keeps track of task items and stores/loads their info
 for local storage. Additionally, keeps track of the task item to be played
 and stores it into local storage for the timer.</p>
 </dd>
-<dt><a href="#TimerComp">TimerComp</a></dt>
-<dd><p>This file defines the <timer-comp> web components and its functions,
-also implements the behaviors of timer.</p>
+<dt><a href="#TimerButtons">TimerButtons</a></dt>
+<dd><p>&lt;timer-buttons&gt;</p>
+<p>This webcomponent represents the controls to the timer. It contains all
+the buttons and forms that are shown underneath the timer. These controls
+allow for starting and stopping the timer, creating new tasks, selecting
+preexisting tasks, fail a pomo session, and incrementing the distraction
+counter.</p>
+<p>This webcomponent also contains the modals for failing a task and for
+when a break is complete.</p>
 </dd>
-</dl>
-
-## Members
-
-<dl>
-<dt><a href="#statsList">statsList</a></dt>
-<dd><p>variable holds the List of Statistic for the last 30 days.</p>
+<dt><a href="#TimerComp">TimerComp</a></dt>
+<dd><p>&lt;timer-comp&gt;</p>
+<p>This webcomponent controls the physical display of the timer. It increments
+the appearance of the timer based on how much time remains, and also controls
+whether the timer is visibily counting down or not.</p>
 </dd>
 </dl>
 
@@ -80,6 +100,12 @@ trigger determineSessionDate(), and log the currentDate time</p>
 <dt><a href="#timerOnLoad">timerOnLoad()</a></dt>
 <dd><p>Initialize the timer page. Render required HTML elements.</p>
 </dd>
+<dt><a href="#getTask">getTask()</a> ⇒ <code><a href="#Task">Task</a></code></dt>
+<dd><p>Gets the current task using the currentTaskIndex.</p>
+</dd>
+<dt><a href="#getTasks">getTasks()</a> ⇒ <code><a href="#Task">Array.&lt;Task&gt;</a></code></dt>
+<dd><p>Gets the list of all tasks that are saved.</p>
+</dd>
 <dt><a href="#autoContinue">autoContinue()</a></dt>
 <dd><p>Automatically continue to next phase</p>
 </dd>
@@ -98,6 +124,14 @@ trigger determineSessionDate(), and log the currentDate time</p>
 <dt><a href="#startTimer">startTimer()</a></dt>
 <dd><p>Start the pomodoro timer for current task.</p>
 </dd>
+<dt><a href="#setTimer">setTimer(minutes, seconds)</a></dt>
+<dd><p>Sets the data-minutes-left and data-seconds-left attributes of the
+timer-comp based on the passed parameters.</p>
+</dd>
+<dt><a href="#timerCompCallback">timerCompCallback(mutations)</a></dt>
+<dd><p>Called by the MutationObserver set up by timerOnLoad.
+Makes changes based on if attributes of the timer-comp are changed.</p>
+</dd>
 <dt><a href="#finishedTask">finishedTask()</a></dt>
 <dd><p>The function to be called when a timer runs out, or in another word when the
 task is finished. It should set the related HTML elements properly and stop the timer.</p>
@@ -111,10 +145,25 @@ Called when the create-task Start button is called</p>
 </dd>
 </dl>
 
+## Typedefs
+
+<dl>
+<dt><a href="#StatContent">StatContent</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#StatValues">StatValues</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#Task">Task</a> : <code>object</code></dt>
+<dd></dd>
+</dl>
+
 <a name="HeaderComp"></a>
 
 ## HeaderComp
-Shows the current date and the current amount of cycles completed.
+\<header-comp\>
+
+A webcomponent that exists on the top of every page.
+
+Shows the logo and the current amount of pomo cycles completed.
 Gets completed cycle count from local storage, if it exists. Increments and
 saves cycle count to local storage after every completed session.
 
@@ -123,59 +172,60 @@ saves cycle count to local storage after every completed session.
 * [HeaderComp](#HeaderComp)
     * [new HeaderComp()](#new_HeaderComp_new)
     * _instance_
-        * [.completedCycles](#HeaderComp+completedCycles)
-        * [.completedCycles](#HeaderComp+completedCycles)
-        * [.isNewCycle](#HeaderComp+isNewCycle)
-        * [.isNewCycle](#HeaderComp+isNewCycle)
-        * [.page](#HeaderComp+page)
-        * [.page](#HeaderComp+page)
+        * [.completedCycles](#HeaderComp+completedCycles) : <code>string</code>
+        * [.completedCycles](#HeaderComp+completedCycles) : <code>string</code> \| <code>number</code>
+        * [.isNewCycle](#HeaderComp+isNewCycle) : <code>string</code>
+        * [.isNewCycle](#HeaderComp+isNewCycle) : <code>string</code> \| <code>boolean</code>
+        * [.page](#HeaderComp+page) : <code>string</code>
+        * [.page](#HeaderComp+page) : <code>&#x27;tasks&#x27;</code> \| <code>&#x27;timer&#x27;</code> \| <code>&#x27;stats&#x27;</code>
         * [.connectedCallback()](#HeaderComp+connectedCallback)
         * [.attributeChangedCallback(name, oldValue, newValue)](#HeaderComp+attributeChangedCallback)
         * [.renderCounter()](#HeaderComp+renderCounter)
         * [.renderCompletedCount()](#HeaderComp+renderCompletedCount)
         * [.renderSettings()](#HeaderComp+renderSettings)
     * _static_
+        * [.observedAttributes](#HeaderComp.observedAttributes) : <code>Array.&lt;string&gt;</code>
         * [.determineSessionDate()](#HeaderComp.determineSessionDate)
 
 <a name="new_HeaderComp_new"></a>
 
 ### new HeaderComp()
-Constructor which attaches a shadow root to this element in open mode
+Constructor which attaches a shadow root to this element in open mode.
 
 <a name="HeaderComp+completedCycles"></a>
 
-### headerComp.completedCycles
+### headerComp.completedCycles : <code>string</code>
 Gets the amount of completed cycles.
 
 **Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp+completedCycles"></a>
 
-### headerComp.completedCycles
-sets the amount of completed cycles
+### headerComp.completedCycles : <code>string</code> \| <code>number</code>
+Sets the amount of completed cycles.
 
 **Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp+isNewCycle"></a>
 
-### headerComp.isNewCycle
+### headerComp.isNewCycle : <code>string</code>
 Gets whether it is newcycle.
 
 **Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp+isNewCycle"></a>
 
-### headerComp.isNewCycle
-Set isnewcycle
+### headerComp.isNewCycle : <code>string</code> \| <code>boolean</code>
+Set isnewcycle.
 
 **Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp+page"></a>
 
-### headerComp.page
-Gets whether it is newcycle.
+### headerComp.page : <code>string</code>
+Gets what page this header component is on.
 
 **Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp+page"></a>
 
-### headerComp.page
-Set isnewcycle
+### headerComp.page : <code>&#x27;tasks&#x27;</code> \| <code>&#x27;timer&#x27;</code> \| <code>&#x27;stats&#x27;</code>
+Sets what page this header component is on.
 
 **Kind**: instance property of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp+connectedCallback"></a>
@@ -217,6 +267,12 @@ cycles properties.
 Create and renders the settings pop up page
 
 **Kind**: instance method of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="HeaderComp.observedAttributes"></a>
+
+### HeaderComp.observedAttributes : <code>Array.&lt;string&gt;</code>
+Returns a list of the attributes this component interacts with.
+
+**Kind**: static property of [<code>HeaderComp</code>](#HeaderComp)  
 <a name="HeaderComp.determineSessionDate"></a>
 
 ### HeaderComp.determineSessionDate()
@@ -225,11 +281,97 @@ Calculate the difference of days since the last visit. If it is not the same
 work day, create the new object with the current number in counters and add
 to the list. Reset the counters current work day.
 
+Called by the connectedCallback function when the header component is rendered onto the page.
+
 **Kind**: static method of [<code>HeaderComp</code>](#HeaderComp)  
+<a name="StatsCard"></a>
+
+## StatsCard
+\<stats-card\>
+
+A webcomponent used to display statistic information on the stats page.
+
+The StatsCard represents a single statistic, and contains an image, a number,
+as well as an overall title describing what the stat represents.
+
+**Kind**: global class  
+
+* [StatsCard](#StatsCard)
+    * [new StatsCard()](#new_StatsCard_new)
+    * [.connectedCallback()](#StatsCard+connectedCallback)
+    * [.getContent()](#StatsCard+getContent) ⇒ [<code>StatContent</code>](#StatContent)
+    * [.calculateStat()](#StatsCard+calculateStat) ⇒ [<code>StatValues</code>](#StatValues)
+    * [.reset()](#StatsCard+reset)
+
+<a name="new_StatsCard_new"></a>
+
+### new StatsCard()
+Attaches a shadow DOM to the webcomponent, as well as adds the link to the
+stylesheet.
+
+<a name="StatsCard+connectedCallback"></a>
+
+### statsCard.connectedCallback()
+Called when the webcomponent is applied to the DOM; Sets up the webcomponent.
+
+**Kind**: instance method of [<code>StatsCard</code>](#StatsCard)  
+<a name="StatsCard+getContent"></a>
+
+### statsCard.getContent() ⇒ [<code>StatContent</code>](#StatContent)
+Gets what the contents of this card should be based off of its attributes.
+
+**Kind**: instance method of [<code>StatsCard</code>](#StatsCard)  
+<a name="StatsCard+calculateStat"></a>
+
+### statsCard.calculateStat() ⇒ [<code>StatValues</code>](#StatValues)
+Goes through the statsList in localStorage and calculates all the
+relevant data for the stats being tracked in the given time period.
+
+The time period is established via the stat-length attribute.
+
+**Kind**: instance method of [<code>StatsCard</code>](#StatsCard)  
+<a name="StatsCard+reset"></a>
+
+### statsCard.reset()
+Recalculates the stat value for this card.
+
+Called by the stats-page after the Reset stats button is pressed.
+
+**Kind**: instance method of [<code>StatsCard</code>](#StatsCard)  
+<a name="StatsRow"></a>
+
+## StatsRow
+\<stats-row\>
+
+A webcomponent used to group stat-card components.
+
+The StatsRow represents a the statistics for a single period of time
+(1 day, 7 days, 30 days).
+
+**Kind**: global class  
+
+* [StatsRow](#StatsRow)
+    * [new StatsRow()](#new_StatsRow_new)
+    * [.connectedCallback()](#StatsRow+connectedCallback)
+
+<a name="new_StatsRow_new"></a>
+
+### new StatsRow()
+Attaches a shadow DOM to the webcomponent, as well as adds the link to the
+stylesheet.
+
+<a name="StatsRow+connectedCallback"></a>
+
+### statsRow.connectedCallback()
+Called when the webcomponent is applied to the DOM; Sets up the webcomponent.
+
+**Kind**: instance method of [<code>StatsRow</code>](#StatsRow)  
 <a name="TaskItem"></a>
 
 ## TaskItem
-The component that represents an individual task. Houses the task's
+\<task-item\>
+
+The web component that represents an individual task. Houses the task's
 information and contains event listeners for play, edit,  delete, and
 complete, which it gets from the task list.
 
@@ -238,98 +380,100 @@ complete, which it gets from the task list.
 * [TaskItem](#TaskItem)
     * [new TaskItem()](#new_TaskItem_new)
     * _instance_
-        * [.name](#TaskItem+name)
-        * [.name](#TaskItem+name)
-        * [.current](#TaskItem+current)
-        * [.current](#TaskItem+current)
-        * [.number](#TaskItem+number)
-        * [.number](#TaskItem+number)
-        * [.completed](#TaskItem+completed)
-        * [.completed](#TaskItem+completed)
-        * [.checkmark](#TaskItem+checkmark)
-        * [.taskName](#TaskItem+taskName)
-        * [.attributeChangedCallback(name, oldValue, newValue)](#TaskItem+attributeChangedCallback)
+        * [.name](#TaskItem+name) : <code>string</code>
+        * [.name](#TaskItem+name) : <code>string</code>
+        * [.current](#TaskItem+current) : <code>string</code> \| <code>number</code>
+        * [.current](#TaskItem+current) : <code>string</code>
+        * [.number](#TaskItem+number) : <code>string</code> \| <code>number</code>
+        * [.number](#TaskItem+number) : <code>string</code>
+        * [.completed](#TaskItem+completed) : <code>string</code> \| <code>boolean</code>
+        * [.completed](#TaskItem+completed) : <code>string</code>
+        * [.checkmark](#TaskItem+checkmark) : <code>HTMLInputElement</code>
+        * [.taskName](#TaskItem+taskName) : <code>string</code>
+        * [.attributeChangedCallback(name, _, newValue)](#TaskItem+attributeChangedCallback)
         * [.connectedCallback()](#TaskItem+connectedCallback)
         * [.constructShadowDOM()](#TaskItem+constructShadowDOM)
-        * [.createCheckmark()](#TaskItem+createCheckmark) ⇒ <code>HTMLSpanElement</code>
+        * [.createCheckmark()](#TaskItem+createCheckmark) ⇒ <code>HTMLInputElement</code>
         * [.createEditButton()](#TaskItem+createEditButton) ⇒ <code>HTMLButtonElement</code>
-        * [.createPlayButton()](#TaskItem+createPlayButton) ⇒
-        * [.createProgressBar()](#TaskItem+createProgressBar) ⇒ <code>HTMLDivElement</code>
-        * [.createTitle(name)](#TaskItem+createTitle) ⇒ <code>HTMLParagraphElement</code>
+        * [.createPlayButton()](#TaskItem+createPlayButton) ⇒ <code>HTMLButtonElement</code>
+        * [.createProgressBar()](#TaskItem+createProgressBar) ⇒ <code>HTMLElement</code>
+        * [.createTitle(name)](#TaskItem+createTitle) ⇒ <code>HTMLHeadingElement</code>
         * [.setFunctions(playTask, deleteTask, editTask, setCheck)](#TaskItem+setFunctions)
+        * [.setUpEdit()](#TaskItem+setUpEdit)
         * [.updateProgressBar()](#TaskItem+updateProgressBar)
     * _static_
+        * [.observedAttributes](#TaskItem.observedAttributes) : <code>Array.&lt;string&gt;</code>
         * [.createDeleteButton()](#TaskItem.createDeleteButton) ⇒ <code>HTMLButtonElement</code>
-        * [.createDrag()](#TaskItem.createDrag) ⇒ <code>HTMLSpanElement</code>
+        * [.createDrag()](#TaskItem.createDrag) ⇒ <code>HTMLElement</code>
 
 <a name="new_TaskItem_new"></a>
 
 ### new TaskItem()
-Constructor which attaches a shadow root to this element in open mode
+Constructor which attaches a shadow root to this element in open mode.
 
 <a name="TaskItem+name"></a>
 
-### taskItem.name
-Name of the task item given by the user.
+### taskItem.name : <code>string</code>
+Sets the name of the task item given by the user.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+name"></a>
 
-### taskItem.name
-Name of the task item given by the user.
+### taskItem.name : <code>string</code>
+Gets the name of the task item given by the user.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+current"></a>
 
-### taskItem.current
-The current amount of completed pomos on the task.
+### taskItem.current : <code>string</code> \| <code>number</code>
+Sets the current amount of completed pomos on the task.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+current"></a>
 
-### taskItem.current
-The current amount of completed pomos on the task.
+### taskItem.current : <code>string</code>
+Gets the current amount of completed pomos on the task.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+number"></a>
 
-### taskItem.number
-The estimated amount of pomos on the task.
+### taskItem.number : <code>string</code> \| <code>number</code>
+Sets the estimated amount of pomos on the task.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+number"></a>
 
-### taskItem.number
-The estimated amount of pomos on the task.
+### taskItem.number : <code>string</code>
+Gets the estimated amount of pomos on the task.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+completed"></a>
 
-### taskItem.completed
-Wheter or not the task is completed.
+### taskItem.completed : <code>string</code> \| <code>boolean</code>
+Sets whether or not the task is completed.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+completed"></a>
 
-### taskItem.completed
-Wheter or not the task is completed.
+### taskItem.completed : <code>string</code>
+Gets whether or not the task is completed.
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+checkmark"></a>
 
-### taskItem.checkmark
-the <input> for checkmark from <task-item>
+### taskItem.checkmark : <code>HTMLInputElement</code>
+Gets the input-element (the checkmark) from this task-item
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+taskName"></a>
 
-### taskItem.taskName
-the <p>'s content from <task-item>
+### taskItem.taskName : <code>string</code>
+Gets the p-element's content from this task-item
 
 **Kind**: instance property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+attributeChangedCallback"></a>
 
-### taskItem.attributeChangedCallback(name, oldValue, newValue)
+### taskItem.attributeChangedCallback(name, _, newValue)
 Change one of the attributes of the task. The following are valid
 attributes: {string}'name', {number}'number', {string}'completed',
             {number}'current'
@@ -339,7 +483,7 @@ attributes: {string}'name', {number}'number', {string}'completed',
 | Param | Type | Description |
 | --- | --- | --- |
 | name | <code>string</code> | name of the attribute being changed |
-| oldValue | <code>\*</code> | Value is not used, only exists to fit function template |
+| _ | <code>\*</code> | Value is not used, only exists to fit function template |
 | newValue | <code>string</code> \| <code>number</code> | new value of the attribute |
 
 <a name="TaskItem+connectedCallback"></a>
@@ -359,13 +503,13 @@ during the initial connected callback.
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+createCheckmark"></a>
 
-### taskItem.createCheckmark() ⇒ <code>HTMLSpanElement</code>
+### taskItem.createCheckmark() ⇒ <code>HTMLInputElement</code>
 Method for creating checkbox icon for the task-item. The checkmark element
 shows if the task is completed; user can check/uncheck it, which triggers a
 completion event.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
-**Returns**: <code>HTMLSpanElement</code> - The checkmark element inside the task.  
+**Returns**: <code>HTMLInputElement</code> - The checkmark element inside the task.  
 <a name="TaskItem+createEditButton"></a>
 
 ### taskItem.createEditButton() ⇒ <code>HTMLButtonElement</code>
@@ -376,29 +520,29 @@ handles user interaction and triggers an edit event on click.
 **Returns**: <code>HTMLButtonElement</code> - The edit button on the task-item  
 <a name="TaskItem+createPlayButton"></a>
 
-### taskItem.createPlayButton() ⇒
+### taskItem.createPlayButton() ⇒ <code>HTMLButtonElement</code>
 Method for creating the play-button. The play button element handles user
 interaction and triggers a play event on click.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
-**Returns**: the button element with the play-icon  
+**Returns**: <code>HTMLButtonElement</code> - The button element with the play-icon  
 <a name="TaskItem+createProgressBar"></a>
 
-### taskItem.createProgressBar() ⇒ <code>HTMLDivElement</code>
+### taskItem.createProgressBar() ⇒ <code>HTMLElement</code>
 Method for creating progress bar for the task-item. The progress bar
 element shows the progress of the current task; changes based on the
 current and number attributes.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
-**Returns**: <code>HTMLDivElement</code> - The progress bar element.  
+**Returns**: <code>HTMLElement</code> - The progress bar element.  
 <a name="TaskItem+createTitle"></a>
 
-### taskItem.createTitle(name) ⇒ <code>HTMLParagraphElement</code>
+### taskItem.createTitle(name) ⇒ <code>HTMLHeadingElement</code>
 Method for creating the task name element. The task name element shows the
 name of the task; changes based on name attribute.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
-**Returns**: <code>HTMLParagraphElement</code> - The elemet containing the task's name.  
+**Returns**: <code>HTMLHeadingElement</code> - The elemet containing the task's name.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -407,18 +551,29 @@ name of the task; changes based on name attribute.
 <a name="TaskItem+setFunctions"></a>
 
 ### taskItem.setFunctions(playTask, deleteTask, editTask, setCheck)
-Sets all of the functions of this task item associated with systems outside
-of the task object (modals, allTasks array in task list)
+Sets the functions called by this element when different buttons are pressed.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| playTask | <code>function</code> | function associated with showing the "play" modal. |
-| deleteTask | <code>function</code> | function associated with showing the "delete" modal. |
-| editTask | <code>function</code> | function associated with showing the "edit" modal. |
-| setCheck | <code>function</code> | function associated with completeing the task. |
+| playTask | <code>function</code> | function associated with the "play" button. |
+| deleteTask | <code>function</code> | function associated with the "delete" button. |
+| editTask | <code>function</code> | function associated with the "edit" button. |
+| setCheck | <code>function</code> | function associated with the checkmark button. |
 
+<a name="TaskItem+setUpEdit"></a>
+
+### taskItem.setUpEdit()
+This function handles opening and closing the edit form via the permit attribute
+of the form element. The CSS will choose the height of the form element based off
+of the permit attribute (0 when false, based on screen size when true).
+
+This function will also make the task-item undraggable while being edited.
+
+Calling this function will toggle the permit attribute.
+
+**Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem+updateProgressBar"></a>
 
 ### taskItem.updateProgressBar()
@@ -427,6 +582,12 @@ element shows the progress of the current task; changes based on the
 current and number attributes.
 
 **Kind**: instance method of [<code>TaskItem</code>](#TaskItem)  
+<a name="TaskItem.observedAttributes"></a>
+
+### TaskItem.observedAttributes : <code>Array.&lt;string&gt;</code>
+Returns a list of the attributes this component interacts with.
+
+**Kind**: static property of [<code>TaskItem</code>](#TaskItem)  
 <a name="TaskItem.createDeleteButton"></a>
 
 ### TaskItem.createDeleteButton() ⇒ <code>HTMLButtonElement</code>
@@ -437,16 +598,18 @@ element handles user interaction and triggers a delete event on click.
 **Returns**: <code>HTMLButtonElement</code> - The delete button show on the task-item  
 <a name="TaskItem.createDrag"></a>
 
-### TaskItem.createDrag() ⇒ <code>HTMLSpanElement</code>
+### TaskItem.createDrag() ⇒ <code>HTMLElement</code>
 Method for creating drag icon for the task-item. The drag icon element acts
 as a visual indicator that the task can be dragged.
 
 **Kind**: static method of [<code>TaskItem</code>](#TaskItem)  
-**Returns**: <code>HTMLSpanElement</code> - The drag element of the task  
+**Returns**: <code>HTMLElement</code> - The drag element of the task  
 <a name="TaskList"></a>
 
 ## TaskList
-The component which acts as the manager for tasks. It has the ability to
+\<task-list\>
+
+This webcomponent acts as the manager for tasks. It has the ability to
 create tasks, change ordering of tasks in the list, and houses functionality
 to play, edit, delete, and complete tasks, which the task item references in
 their event listeners. Keeps track of task items and stores/loads their info
@@ -458,7 +621,7 @@ and stores it into local storage for the timer.
 * [TaskList](#TaskList)
     * [new TaskList()](#new_TaskList_new)
     * _instance_
-        * [.addTask(event)](#TaskList+addTask)
+        * [.addTask(givenId, isCompleted, givenName, totalCount, currentCount, givenNote)](#TaskList+addTask)
         * [.connectedCallback()](#TaskList+connectedCallback)
         * [.deleteTask(event)](#TaskList+deleteTask)
         * [.editTask(event)](#TaskList+editTask)
@@ -480,21 +643,26 @@ HTML (styling)
 
 <a name="TaskList+addTask"></a>
 
-### taskList.addTask(event)
+### taskList.addTask(givenId, isCompleted, givenName, totalCount, currentCount, givenNote)
 Function which is triggered by the event of the user submitting a new task
 from add task modal; Creates a new task item, adds it to the list, and
-saves its properties to All tasks array.
+saves its properties to the allTasks array in local storage.
 
 **Kind**: instance method of [<code>TaskList</code>](#TaskList)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| event | <code>Event</code> | Event which triggered this function. |
+| givenId | <code>string</code> | A unique string identifying the task, generated randomly |
+| isCompleted | <code>string</code> \| <code>boolean</code> | Whether the task has been completed |
+| givenName | <code>string</code> | The name of the task |
+| totalCount | <code>string</code> \| <code>number</code> | The estimated number of pomos needed to complete the task |
+| currentCount | <code>string</code> \| <code>number</code> | The current number of pomos spent on the task |
+| givenNote | <code>string</code> | A note included with the task |
 
 <a name="TaskList+connectedCallback"></a>
 
 ### taskList.connectedCallback()
-Invoked each time the task-list is appeneded into a document-connected
+Invoked each time the task-list is appended into a document-connected
 element; sets up the list and reads localstorage to set up saved
 task-items.
 
@@ -530,7 +698,7 @@ allTasks.
 <a name="TaskList+establishNodePositions"></a>
 
 ### taskList.establishNodePositions()
-For measuring the selected node position from the list.
+For measuring the selected node's position in the list.
 
 **Kind**: instance method of [<code>TaskList</code>](#TaskList)  
 <a name="TaskList+handleDragOver"></a>
@@ -615,24 +783,231 @@ call, it opens the play modal and sets the current task
 | --- | --- | --- |
 | event | <code>Event</code> | the event which triggered this function; it's target                      should be the button of the task to be played. |
 
+<a name="TimerButtons"></a>
+
+## TimerButtons
+\<timer-buttons\>
+
+This webcomponent represents the controls to the timer. It contains all
+the buttons and forms that are shown underneath the timer. These controls
+allow for starting and stopping the timer, creating new tasks, selecting
+preexisting tasks, fail a pomo session, and incrementing the distraction
+counter.
+
+This webcomponent also contains the modals for failing a task and for
+when a break is complete.
+
+**Kind**: global class  
+
+* [TimerButtons](#TimerButtons)
+    * [new TimerButtons()](#new_TimerButtons_new)
+    * _instance_
+        * [.connectedCallback()](#TimerButtons+connectedCallback)
+        * [.createButtons()](#TimerButtons+createButtons) ⇒ <code>HTMLElement</code>
+        * [.buildCreateTaskForm()](#TimerButtons+buildCreateTaskForm) ⇒ <code>HTMLFormElement</code>
+        * [.createBreakEndDialog()](#TimerButtons+createBreakEndDialog) ⇒ <code>HTMLDialogElement</code>
+        * [.createFailDialog()](#TimerButtons+createFailDialog) ⇒ <code>HTMLDialogElement</code>
+        * [.setDisableTaskForm()](#TimerButtons+setDisableTaskForm)
+        * [.openFailDialog()](#TimerButtons+openFailDialog)
+        * [.openTaskForm()](#TimerButtons+openTaskForm)
+        * [.startSession()](#TimerButtons+startSession)
+        * [.hideButtons()](#TimerButtons+hideButtons)
+        * [.createTaskSelect()](#TimerButtons+createTaskSelect)
+        * [.setupBreak()](#TimerButtons+setupBreak)
+        * [.displayBreakComplete()](#TimerButtons+displayBreakComplete)
+        * [.hideFailDialog()](#TimerButtons+hideFailDialog)
+        * [.countDistraction()](#TimerButtons+countDistraction)
+        * [.setFunctions(changeTask, continueTask, createTask, failSession, getTask, getTasks, startBreak, startTimer)](#TimerButtons+setFunctions)
+    * _static_
+        * [.createButton(attributeName, value, content)](#TimerButtons.createButton) ⇒ <code>HTMLButtonElement</code>
+        * [.createElementWithAttributes(tagName, attributes, attrValues, content)](#TimerButtons.createElementWithAttributes) ⇒ <code>HTMLElement</code>
+
+<a name="new_TimerButtons_new"></a>
+
+### new TimerButtons()
+Creates a shadow DOM and attaches it to this element. Also adds default
+functions to this object.
+
+<a name="TimerButtons+connectedCallback"></a>
+
+### timerButtons.connectedCallback()
+Invoked each time the timer-buttons is appended into a document-connected
+element. Adds all the subelements to this webcomponent.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+createButtons"></a>
+
+### timerButtons.createButtons() ⇒ <code>HTMLElement</code>
+Creates the different buttons and forms that exist in this webcomponent.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+**Returns**: <code>HTMLElement</code> - A section element containing the buttons and forms  
+<a name="TimerButtons+buildCreateTaskForm"></a>
+
+### timerButtons.buildCreateTaskForm() ⇒ <code>HTMLFormElement</code>
+Builds the form element which is used to create a new task. This form
+contains a select menu for selection of a previously created task,
+as well a text field and number field for creating a new task. Finally,
+it contains a checkbox to prevent display of the create-task form again.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+**Returns**: <code>HTMLFormElement</code> - A form element with the relevant subelements  
+<a name="TimerButtons+createBreakEndDialog"></a>
+
+### timerButtons.createBreakEndDialog() ⇒ <code>HTMLDialogElement</code>
+Creates a dialog element used when a short or long break is completed.
+It offers the user the choice to either continue with the current
+task or choose a new task to work on.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+**Returns**: <code>HTMLDialogElement</code> - The break end modal  
+<a name="TimerButtons+createFailDialog"></a>
+
+### timerButtons.createFailDialog() ⇒ <code>HTMLDialogElement</code>
+Creates a dialog element used when a user wants to fail a session.
+It offers the user the choice to either continue or cancel.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+**Returns**: <code>HTMLDialogElement</code> - The fail modal  
+<a name="TimerButtons+setDisableTaskForm"></a>
+
+### timerButtons.setDisableTaskForm()
+Toggles the task creation menu based on the checkmark.
+This is done via the localStorage variable disable-create-menu.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+openFailDialog"></a>
+
+### timerButtons.openFailDialog()
+Display modal for fail.
+
+This is called by the fail button.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+openTaskForm"></a>
+
+### timerButtons.openTaskForm()
+Open the create-task form or start the pomodoro timer
+depending on whether a task is already selected.
+
+Called by the start button.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+startSession"></a>
+
+### timerButtons.startSession()
+Starts a pomo session.
+
+Called by openTaskForm.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+hideButtons"></a>
+
+### timerButtons.hideButtons()
+Hide all the different button elements below the timer.
+
+Called whenever a new set of buttons is rendered.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+createTaskSelect"></a>
+
+### timerButtons.createTaskSelect()
+Used to initialize the task selection dropdown in the create-task form.
+Fills the dropdown with the different tasks from the tasks page.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+setupBreak"></a>
+
+### timerButtons.setupBreak()
+Display break page, play sound and change appearance of website.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+displayBreakComplete"></a>
+
+### timerButtons.displayBreakComplete()
+Display break complete modal, and sound.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+hideFailDialog"></a>
+
+### timerButtons.hideFailDialog()
+do not fail current task.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+countDistraction"></a>
+
+### timerButtons.countDistraction()
+Used to increment distraction count.
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+<a name="TimerButtons+setFunctions"></a>
+
+### timerButtons.setFunctions(changeTask, continueTask, createTask, failSession, getTask, getTasks, startBreak, startTimer)
+Used by timer.js to interact with the timer-buttons component
+
+**Kind**: instance method of [<code>TimerButtons</code>](#TimerButtons)  
+
+| Param | Type |
+| --- | --- |
+| changeTask | <code>function</code> | 
+| continueTask | <code>function</code> | 
+| createTask | <code>function</code> | 
+| failSession | <code>function</code> | 
+| getTask | <code>function</code> | 
+| getTasks | <code>function</code> | 
+| startBreak | <code>function</code> | 
+| startTimer | <code>function</code> | 
+
+<a name="TimerButtons.createButton"></a>
+
+### TimerButtons.createButton(attributeName, value, content) ⇒ <code>HTMLButtonElement</code>
+A helper function to simplify button creation.
+
+**Kind**: static method of [<code>TimerButtons</code>](#TimerButtons)  
+**Returns**: <code>HTMLButtonElement</code> - A button element with the given attribute and textContent  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| attributeName | <code>string</code> | The name of an attribute |
+| value | <code>string</code> | The value given to the named attribute |
+| content | <code>string</code> | The textContent of the button element |
+
+<a name="TimerButtons.createElementWithAttributes"></a>
+
+### TimerButtons.createElementWithAttributes(tagName, attributes, attrValues, content) ⇒ <code>HTMLElement</code>
+A helper function to simplify the creation of an element.
+
+**Kind**: static method of [<code>TimerButtons</code>](#TimerButtons)  
+**Returns**: <code>HTMLElement</code> - An element with the given attributes and textContent  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| tagName | <code>string</code> | The tag of the element to be created |
+| attributes | <code>Array.&lt;string&gt;</code> \| <code>string</code> | Either a list of attribute names, or a single attribute |
+| attrValues | <code>Array.&lt;string&gt;</code> \| <code>string</code> | Either a list of attribute values, or a single value |
+| content | <code>string</code> | The textContent of the element |
+
 <a name="TimerComp"></a>
 
 ## TimerComp
-This file defines the <timer-comp> web components and its functions,
-also implements the behaviors of timer.
+\<timer-comp\>
+
+This webcomponent controls the physical display of the timer. It increments
+the appearance of the timer based on how much time remains, and also controls
+whether the timer is visibily counting down or not.
 
 **Kind**: global class  
 
 * [TimerComp](#TimerComp)
     * [new TimerComp()](#new_TimerComp_new)
     * _instance_
-        * [.dataMinutesLeft](#TimerComp+dataMinutesLeft)
-        * [.dataMinutesLeft](#TimerComp+dataMinutesLeft) ⇒ <code>string</code>
-        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft)
-        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft) ⇒ <code>string</code>
-        * [.dataRunning](#TimerComp+dataRunning)
-        * [.dataRunning](#TimerComp+dataRunning) ⇒ <code>string</code>
-        * [.attributeChangedCallback(name, oldValue, newValue)](#TimerComp+attributeChangedCallback)
+        * [.dataMinutesLeft](#TimerComp+dataMinutesLeft) : <code>string</code> \| <code>number</code>
+        * [.dataMinutesLeft](#TimerComp+dataMinutesLeft) : <code>string</code>
+        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft) : <code>string</code> \| <code>number</code>
+        * [.dataSecondsLeft](#TimerComp+dataSecondsLeft) : <code>string</code>
+        * [.dataRunning](#TimerComp+dataRunning) : <code>string</code> \| <code>boolean</code>
+        * [.dataRunning](#TimerComp+dataRunning) : <code>string</code>
+        * [.attributeChangedCallback(name, _, newValue)](#TimerComp+attributeChangedCallback)
         * [.connectedCallback()](#TimerComp+connectedCallback)
         * [.resetProgressRing()](#TimerComp+resetProgressRing)
         * [.setProgress(percent)](#TimerComp+setProgress)
@@ -640,7 +1015,7 @@ also implements the behaviors of timer.
         * [.secondsTimer(startTime, totalSeconds)](#TimerComp+secondsTimer)
         * [.stopTimer()](#TimerComp+stopTimer)
     * _static_
-        * [.observedAttributes](#TimerComp.observedAttributes) ⇒ <code>object</code>
+        * [.observedAttributes](#TimerComp.observedAttributes) : <code>Array.&lt;string&gt;</code>
 
 <a name="new_TimerComp_new"></a>
 
@@ -649,71 +1024,53 @@ Constructor which attaches a shadow root to this element in open mode
 
 <a name="TimerComp+dataMinutesLeft"></a>
 
-### timerComp.dataMinutesLeft
-Sets minutes on timer
+### timerComp.dataMinutesLeft : <code>string</code> \| <code>number</code>
+Sets the number of minutes remaining on timer
 
 **Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| newValue | <code>string</code> | minutes left |
-
 <a name="TimerComp+dataMinutesLeft"></a>
 
-### timerComp.dataMinutesLeft ⇒ <code>string</code>
-Gets number of minutes on timer
+### timerComp.dataMinutesLeft : <code>string</code>
+Gets the number of minutes remaining on timer
 
 **Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-**Returns**: <code>string</code> - number of minutes left on timer  
 <a name="TimerComp+dataSecondsLeft"></a>
 
-### timerComp.dataSecondsLeft
-Sets seconds on timer
+### timerComp.dataSecondsLeft : <code>string</code> \| <code>number</code>
+Sets the number of seconds remaining on timer
 
 **Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| newValue | <code>string</code> | seconds left |
-
 <a name="TimerComp+dataSecondsLeft"></a>
 
-### timerComp.dataSecondsLeft ⇒ <code>string</code>
-Gets number of seconds on timer
+### timerComp.dataSecondsLeft : <code>string</code>
+Gets the number of seconds remaining on timer
 
 **Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-**Returns**: <code>string</code> - number of seconds left on timer  
 <a name="TimerComp+dataRunning"></a>
 
-### timerComp.dataRunning
+### timerComp.dataRunning : <code>string</code> \| <code>boolean</code>
 Sets whether timer is running
 
 **Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| newValue | <code>string</code> | true if timer is running, false otherwise |
-
 <a name="TimerComp+dataRunning"></a>
 
-### timerComp.dataRunning ⇒ <code>string</code>
+### timerComp.dataRunning : <code>string</code>
 Gets whether timer is running
 
 **Kind**: instance property of [<code>TimerComp</code>](#TimerComp)  
-**Returns**: <code>string</code> - true if timer is running, false otherwise  
 <a name="TimerComp+attributeChangedCallback"></a>
 
-### timerComp.attributeChangedCallback(name, oldValue, newValue)
+### timerComp.attributeChangedCallback(name, _, newValue)
 Called when an attribute is changed. Triggers timer to start. Also
 changes display of timer when minutesLeft or secondsLeft are changed.
 
 **Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
 
-| Param | Type |
-| --- | --- |
-| name | <code>string</code> | 
-| oldValue | <code>\*</code> | 
-| newValue | <code>\*</code> | 
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | name of the attribute being changed |
+| _ | <code>\*</code> | Value is not used, only exists to fit function template |
+| newValue | <code>string</code> \| <code>number</code> | new value of the attribute |
 
 <a name="TimerComp+connectedCallback"></a>
 
@@ -760,22 +1117,17 @@ The helper function used for setInterval() to achieve the dynamic timer function
 <a name="TimerComp+stopTimer"></a>
 
 ### timerComp.stopTimer()
-When timer reaches zero, stop the timer
+Stops the timer and prevents it from updating further.
+
+Called when the time remaining gets to 0.
 
 **Kind**: instance method of [<code>TimerComp</code>](#TimerComp)  
 <a name="TimerComp.observedAttributes"></a>
 
-### TimerComp.observedAttributes ⇒ <code>object</code>
-Returns observed attributes
+### TimerComp.observedAttributes : <code>Array.&lt;string&gt;</code>
+Returns the attributes of the timer-comp that are monitored
 
 **Kind**: static property of [<code>TimerComp</code>](#TimerComp)  
-**Returns**: <code>object</code> - observed attributes of the web component  
-<a name="statsList"></a>
-
-## statsList
-variable holds the List of Statistic for the last 30 days.
-
-**Kind**: global variable  
 <a name="handleLoad"></a>
 
 ## handleLoad()
@@ -858,6 +1210,18 @@ trigger determineSessionDate(), and log the currentDate time
 Initialize the timer page. Render required HTML elements.
 
 **Kind**: global function  
+<a name="getTask"></a>
+
+## getTask() ⇒ [<code>Task</code>](#Task)
+Gets the current task using the currentTaskIndex.
+
+**Kind**: global function  
+<a name="getTasks"></a>
+
+## getTasks() ⇒ [<code>Array.&lt;Task&gt;</code>](#Task)
+Gets the list of all tasks that are saved.
+
+**Kind**: global function  
 <a name="autoContinue"></a>
 
 ## autoContinue()
@@ -894,6 +1258,31 @@ Deselects the current task
 Start the pomodoro timer for current task.
 
 **Kind**: global function  
+<a name="setTimer"></a>
+
+## setTimer(minutes, seconds)
+Sets the data-minutes-left and data-seconds-left attributes of the
+timer-comp based on the passed parameters.
+
+**Kind**: global function  
+
+| Param | Type |
+| --- | --- |
+| minutes | <code>string</code> \| <code>number</code> | 
+| seconds | <code>string</code> \| <code>number</code> | 
+
+<a name="timerCompCallback"></a>
+
+## timerCompCallback(mutations)
+Called by the MutationObserver set up by timerOnLoad.
+Makes changes based on if attributes of the timer-comp are changed.
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| mutations | <code>Array.&lt;object&gt;</code> | Passed by the MutationObserver |
+
 <a name="finishedTask"></a>
 
 ## finishedTask()
@@ -914,3 +1303,45 @@ Called when the create-task Start button is called
 go back to task page because session is failed.
 
 **Kind**: global function  
+<a name="StatContent"></a>
+
+## StatContent : <code>object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| srcUrl | <code>string</code> | The path to the image used for the card. |
+| altText | <code>string</code> | The alt text for the image. |
+| imgWidth | <code>string</code> | The width of the image. |
+| imgHeight | <code>string</code> | The height of the image. |
+| cardTitle | <code>string</code> | The title describing the stat. |
+| stat | <code>number</code> \| <code>string</code> | The number showing the value of the stat. |
+
+<a name="StatValues"></a>
+
+## StatValues : <code>object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| completedPomos | <code>number</code> | How many pomos have been completed. |
+| avgDistractions | <code>string</code> | How many distractions have occurred. |
+| successRate | <code>string</code> | A string representation of the percent of pomos completed. |
+
+<a name="Task"></a>
+
+## Task : <code>object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| completed | <code>boolean</code> | Whether the task has been marked as completed |
+| current | <code>number</code> | How many sessions have been completed for this task |
+| id | <code>string</code> | The unique identifier for this task |
+| name | <code>string</code> | The name of the task |
+| note | <code>string</code> | The note associated with the task |
+| number | <code>string</code> | The estimated total number of sessions for this task |
+
