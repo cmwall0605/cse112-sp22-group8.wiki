@@ -98,7 +98,7 @@ On push and pull request, [GitHub Actions](https://github.com/Zihaokong/cse110-w
 ### E2E Testing On Push/Pull Request
 Cypress E2E automatically occurs on push via [GitHub Actions](https://github.com/cmwall0605/cse112-sp22-group8/actions/workflows/e2e-test.yml)
 
-# Staging
+# Staging Documentation
 On Pull request, a staged version of the pull request is deployed on Firebase and posted on the pull request to be viewed. Typically this is meant as a final way to check that the pull request from a user point of view is fine and breaks nothing. This is because Jest and Cypress might often miss something which would otherwise ruin the user experience.
 ## Usage
 The staging occurs on pull request via [GitHub Actions](https://github.com/cmwall0605/cse112-sp22-group8/blob/main/.github/workflows/firebase-hosting-pull-request.yml)
@@ -106,12 +106,12 @@ The staging occurs on pull request via [GitHub Actions](https://github.com/cmwal
 # Issue, Pull Request, and Project Board Documentation
 When some issue needs to be addressed, it should first have an issue created in the issues section of the GitHub repository. This issue should be given a level of difficulty as well as a priority value. It should then be attached to the project board. After that, when someone picks an issue to approach, they should first move the issue in the project board from "Not Started" to "In Development". Additionally, if a branch is created to solve this issue, it must follow this naming convention "#-desc-of-issue", where the title would be a very short description of the issue. If a test is finished in development, but still being tested, then it should be thrown into the "In Testing" category of the project board. Once testing is finished, then a pull request should be created to merge the solution of the issue. If the issue did not involve a branch, then the issue should be thrown in the completed section of the project board. However, if a branch was created, then a pull request should be made. That pull request should have the issue it is associated with linked and the issue should be moved to the "In Review" Section of the project board. If the pull request is rejected, then it should be moved back to either "In Development" or "In Testing" based on why it was rejected. If it was accepted, then it should be moved to the "Finished" section of the project board. The issue should automatically be closed once the pull request it is linked with is successful. In any event where the issue is determined to be not necessary, it should be closed and thrown in the "Deprecated" section of the project board.
 
-# Minification
+# Minification Documentation
 [auto-minify](https://github.com/marketplace/actions/auto-minify) is the GitHub Action which is being used to decrease the size of the source files for the website so that the user does not need to load in as much to get on the website. All JS and CSS files in source are minified and sent to a seperate branch, gh-pages, which is used to host the website.
 ## Usage
 auto-minify automatically occurs on push via [GitHub Actions](https://github.com/cmwall0605/cse112-sp22-group8/actions/workflows/minification.yml)
 
-# Deployment
+# Deployment Documentation
 For this project, the web app is hosted on [Firebase](https://firebase.google.com/). On every push to main, the minified contents of the website are deployed to the site. It is important that `.firebaserc` and `firebase.json` are in the source file on deployment as that is what is used to configure the deployment of Firebase.
 ## Usage
 The deployment occurs on push via [GitHub Actions](https://github.com/cmwall0605/cse112-sp22-group8/actions/workflows/minification.yml)
