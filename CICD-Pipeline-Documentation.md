@@ -85,7 +85,16 @@ In this project, we are using [ESLint](https://eslint.org/) and [Prettier](https
   5. Finally, to open the live server, click on the bottom left  of VSCode the button which states ``Go Live``.
 * Generally, all testing suites should be located inside './cypress/implementation/{TEST_SUBGROUP}', where TEST_SUBGROUP is the folder which will contain the tests you are currently working on.
 * To get more in-depth on how to create an E2E test, read the testing documentation.
-* To run Cypress locally, run `npx cypress open` in the terminal. This will open a window which will, on the left-hand side, show a series of tests which are all located in the './cypress/implementation/' folder. After clicking on a test, it will open up Google Chrome and run all tests located inside the selected test file.
+### E2E Testing Locally (UI)
+1. run `npm run cypress-ui` in the terminal. 
+2. This will open a window which will, first ask for what type of testing you will be doing. In our case we are using Cypress for E2E testing, so select that option. 
+3. It will then ask for which browser to test in. Typically we choose Chrome since that is the most common browser platform, but any will do.
+4. Finally you will be presented with all the tests found in the folder `/tests/cypress/integration`. You can now select a test suite to run it.
+### E2E Testing Locally (CLI)
+1. run `npm run cypress-test` in the terminal.
+2. This will in turn run all the tests found in the folder `/tests/cypress/integration` automatically on a headless Electron browser.
+### E2E Testing On Push/Pull Request
+Cypress E2E automatically occurs on push via [GitHub Actions](https://github.com/cmwall0605/cse112-sp22-group8/actions/workflows/e2e-test.yml)
 
 # Staging
 On Pull request, a staged version of the pull request is deployed on Firebase and posted on the pull request to be viewed. Typically this is meant as a final way to check that the pull request from a user point of view is fine and breaks nothing. This is because Jest and Cypress might often miss something which would otherwise ruin the user experience.
