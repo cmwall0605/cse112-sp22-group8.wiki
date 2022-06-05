@@ -70,7 +70,7 @@ beforeEach(() => {
 ## Running Tests
 To run a Cypress test:
 1. In Visual Studio Code, open the terminal (`` Ctrl+Shift+` ``).
-2. Execute `npm run cypress-test` into the console. This should open up a new window.
+2. Execute `npm run cypress-ui` into the console. This should open up a new window.
 3. Inside the window on the left-hand side there should be a series of tests
 4. Click on the test you wish to run. Google Chrome should now open and show your test running on the website.
 ## FAQ
@@ -79,5 +79,26 @@ Since we are working with shadow DOMs, it might be important to know that gettin
 ```
 cy.get('#list').shadow().find(#item);
 ```
-#Note
+## The Clock Issue
+Right now there is currently a substantial issue which we are facing when dealing with Cypress tests on the command line and on GitHub actions. Currently our system calls cy.clock() before visit the website. The result of this is that time freezes and can only be moved forward with cy.tick(). This helps us to speed up our testing process especially for the Timer process by allowing us to tick through the 15 minutes that it would take to have the clock complete. However, a nuance with our timer system is that when the timer ends, a `setTimeout()` is called to be triggered in 2 seconds. We hoped that one could simply tick another 2 seconds to skip this buffer time. On the UI version of Cypress, this works well and good, but when running it on the CLI or on GitHub Actions, the function which calls the `setTimeout()` is triggered in the tick, but ticking any amount forward does not trigger the `setTimeout()` itself. It is hypothesized that the `setTimeout()` is waiting for 2 actual seconds to pass and does not consider the tick() to be some passage of time. However because the clock was called, time is frozen, so no amount of waiting will fix this. The solution to fix this is rather hacky, but for now it seems to be the only way, which is to restore the clock to allow for the natural passage of time, wait for 2 seconds, and then re-enable the clock. This system works on the CLI and GithubActions but does not work on the UI, so one must have both systems in place to get the buffer to correctly work.  
+**TL;DR**: Instead of running just this:
+```
+// Tick 15 minutes to skip through the work session
+cy.tick(1500000);
+// Tick 2 seconds to skip the buffer
+cy.tick(2000);
+```
+You need to run this:
+```
+// Tick 15 minutes to skip through the work session
+cy.tick(1500000);
+// Tick 2 seconds to skip the buffer for cypress UI testing
+cy.tick(2000);
+// End clock, wait for 2 seconds, and re-enable clock to simulate 2 second
+// tick for the CLI/Action testing
+cy.clock().invoke('restore');
+cy.wait(2000);
+cy.clock(new Date());
+```
+# Note
 This doucmentation was inherited from the [Team 27 Wiki](https://github.com/Zihaokong/cse110-w21-group27/wiki/Testing-Documentation)
