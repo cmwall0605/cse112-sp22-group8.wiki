@@ -61,9 +61,11 @@ describe('Description of sub-group of tests', () => {
   });
 });
 ```
-* Generally, each describe should have a `beforeEach` function which should make cypress visit the website. The code generally should be: 
+* Generally, each describe should have a `beforeEach` function which should make cypress visit the website. Additionally, if you use the `cy.clock()` functionality at any point (including `cy.tick()`) you should also set up the clock before visiting! The code generally should be: 
 ```
 beforeEach(() => {
+  // Only set up the clock if you use cy.tick()!
+  cy.clock(new Date());
   cy.visit('http://127.0.0.1:5501/PATH/TO/HTML');
 });
 ```
