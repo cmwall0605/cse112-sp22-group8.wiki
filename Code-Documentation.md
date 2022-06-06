@@ -56,22 +56,6 @@ whether the timer is visibily counting down or not.</p>
 ## Functions
 
 <dl>
-<dt><a href="#handleLoad">handleLoad()</a></dt>
-<dd><p>Called when the page loads. Set up the short break and long break system.
-If the retrieved stats don&#39;t exist, then create the stats list as an empty
-array. Else, set it up as the stats from storage and determine the session
-date.</p>
-</dd>
-<dt><a href="#handleUnload">handleUnload()</a></dt>
-<dd><p>Called before the page unloads (changes, exits, etc.), it determines the
-session date and sets up the last visit time for the next instance.</p>
-</dd>
-<dt><a href="#determineSessionDate">determineSessionDate()</a></dt>
-<dd><p>To determine the current date when the user accessing to the index.html.
-Calculate the difference of days since the last visit. If it is not the same
-work day, create the new object with the current number in counters and add
-to the list. Reset the counters current work day.</p>
-</dd>
 <dt><a href="#resetStats">resetStats()</a></dt>
 <dd><p>Function when the &#39;reset&#39; button is clicked.
  It will set statsList to be empty list, and reset all the counters.</p>
@@ -1128,31 +1112,6 @@ Called when the time remaining gets to 0.
 Returns the attributes of the timer-comp that are monitored
 
 **Kind**: static property of [<code>TimerComp</code>](#TimerComp)  
-<a name="handleLoad"></a>
-
-## handleLoad()
-Called when the page loads. Set up the short break and long break system.
-If the retrieved stats don't exist, then create the stats list as an empty
-array. Else, set it up as the stats from storage and determine the session
-date.
-
-**Kind**: global function  
-<a name="handleUnload"></a>
-
-## handleUnload()
-Called before the page unloads (changes, exits, etc.), it determines the
-session date and sets up the last visit time for the next instance.
-
-**Kind**: global function  
-<a name="determineSessionDate"></a>
-
-## determineSessionDate()
-To determine the current date when the user accessing to the index.html.
-Calculate the difference of days since the last visit. If it is not the same
-work day, create the new object with the current number in counters and add
-to the list. Reset the counters current work day.
-
-**Kind**: global function  
 <a name="resetStats"></a>
 
 ## resetStats()
