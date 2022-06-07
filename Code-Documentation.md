@@ -56,6 +56,22 @@ whether the timer is visibily counting down or not.</p>
 ## Functions
 
 <dl>
+<dt><a href="#init">init()</a></dt>
+<dd><p>Initialize the analytics.</p>
+</dd>
+<dt><a href="#generateCookies">generateCookies()</a> ⇒</dt>
+<dd><p>Generates a session cookie with a randomly generated session ID.</p>
+</dd>
+<dt><a href="#getCookie">getCookie(cname)</a> ⇒</dt>
+<dd><p>Gets the given cookie&#39;s value.</p>
+</dd>
+<dt><a href="#dispatchActivity">dispatchActivity()</a></dt>
+<dd><p>Gathers info about the page naem and window screen size. Sets up the event
+listener for mouse clicks.</p>
+</dd>
+<dt><a href="#sendDataInterval">sendDataInterval()</a></dt>
+<dd><p>Set up the async data sending function to firebase database.</p>
+</dd>
 <dt><a href="#resetStats">resetStats()</a></dt>
 <dd><p>Function when the &#39;reset&#39; button is clicked.
  It will set statsList to be empty list, and reset all the counters.</p>
@@ -1112,6 +1128,44 @@ Called when the time remaining gets to 0.
 Returns the attributes of the timer-comp that are monitored
 
 **Kind**: static property of [<code>TimerComp</code>](#TimerComp)  
+<a name="init"></a>
+
+## init()
+Initialize the analytics.
+
+**Kind**: global function  
+<a name="generateCookies"></a>
+
+## generateCookies() ⇒
+Generates a session cookie with a randomly generated session ID.
+
+**Kind**: global function  
+**Returns**: 1 If a cookie was made, 0 if the cookie already existed.  
+<a name="getCookie"></a>
+
+## getCookie(cname) ⇒
+Gets the given cookie's value.
+
+**Kind**: global function  
+**Returns**: The value of the cookie  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cname | <code>String</code> | Name of the cookie whose value we are getting. |
+
+<a name="dispatchActivity"></a>
+
+## dispatchActivity()
+Gathers info about the page naem and window screen size. Sets up the event
+listener for mouse clicks.
+
+**Kind**: global function  
+<a name="sendDataInterval"></a>
+
+## sendDataInterval()
+Set up the async data sending function to firebase database.
+
+**Kind**: global function  
 <a name="resetStats"></a>
 
 ## resetStats()
