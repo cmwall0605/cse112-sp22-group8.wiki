@@ -60,27 +60,6 @@ whether the timer is visibily counting down or not.</p>
 <dd><p>Function when the &#39;reset&#39; button is clicked.
  It will set statsList to be empty list, and reset all the counters.</p>
 </dd>
-<dt><a href="#openModal">openModal()</a></dt>
-<dd><p>Function which sets the modal&#39;s display to be block</p>
-</dd>
-<dt><a href="#openInfoModal">openInfoModal()</a></dt>
-<dd><p>Function which sets the openInfoModal&#39;s display to be block</p>
-</dd>
-<dt><a href="#closeModal">closeModal()</a></dt>
-<dd><p>Close the Modal with X button or cancel button</p>
-</dd>
-<dt><a href="#eventCloseModal">eventCloseModal(event:)</a></dt>
-<dd><p>Close the modal via event</p>
-</dd>
-<dt><a href="#handleLoad">handleLoad()</a></dt>
-<dd><p>Called on window load, finds elements in the browser DOM to attach to the
-element variables, and attaches event listeners to them which, based on
-their usage, will open or close the modal.</p>
-</dd>
-<dt><a href="#handleUnload">handleUnload()</a></dt>
-<dd><p>Closing or leaving page will remove the TaskList object,
-trigger determineSessionDate(), and log the currentDate time</p>
-</dd>
 <dt><a href="#timerOnLoad">timerOnLoad()</a></dt>
 <dd><p>Initialize the timer page. Render required HTML elements.</p>
 </dd>
@@ -1117,50 +1096,6 @@ Returns the attributes of the timer-comp that are monitored
 ## resetStats()
 Function when the 'reset' button is clicked.
  It will set statsList to be empty list, and reset all the counters.
-
-**Kind**: global function  
-<a name="openModal"></a>
-
-## openModal()
-Function which sets the modal's display to be block
-
-**Kind**: global function  
-<a name="openInfoModal"></a>
-
-## openInfoModal()
-Function which sets the openInfoModal's display to be block
-
-**Kind**: global function  
-<a name="closeModal"></a>
-
-## closeModal()
-Close the Modal with X button or cancel button
-
-**Kind**: global function  
-<a name="eventCloseModal"></a>
-
-## eventCloseModal(event:)
-Close the modal via event
-
-**Kind**: global function  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| event: | <code>event</code> | Javascript events |
-
-<a name="handleLoad"></a>
-
-## handleLoad()
-Called on window load, finds elements in the browser DOM to attach to the
-element variables, and attaches event listeners to them which, based on
-their usage, will open or close the modal.
-
-**Kind**: global function  
-<a name="handleUnload"></a>
-
-## handleUnload()
-Closing or leaving page will remove the TaskList object,
-trigger determineSessionDate(), and log the currentDate time
 
 **Kind**: global function  
 <a name="timerOnLoad"></a>
